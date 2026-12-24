@@ -1,2 +1,0 @@
-# Qatar-LNG-
-Light sld
