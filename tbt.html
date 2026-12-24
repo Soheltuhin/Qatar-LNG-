@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <header class="app-header">
+  <button class="btn-ghost-dark" onclick="history.back()">
+    ← Back
+  </button>
+</header>
+<meta charset="UTF-8">
+<title>Task Instruction Form - CTJV</title>
+<meta name="claude:search" content="A fillable CTJV Task Instruction Form for LNG site work with team signatures. Save to Log locks the form, View reopens it exactly, and Share sends it to WhatsApp as an image. Looks like an A4 safety paper form.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+<style>
+:root{--bg:#cfcfcf;--ink:#000;--card:#fff;--line:#ddd;--mut:#666;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1b1b;--card:#262626;--line:#444;--mut:#aaa;--ink:#eee}}
+:root[data-theme="dark"]{--bg:#1b1b1b;--card:#262626;--line:#444;--mut:#aaa;--ink:#eee}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{background:var(--bg);padding:10px;color:var(--ink)}
+.toolbar{max-width:210mm;margin:0 auto 10px;display:flex;gap:8px;flex-wrap:nowrap;justify-content:space-between}
+.toolbar button{flex:1;min-width:0;padding:10px 8px;border:0;border-radius:8px;font-weight:800;cursor:pointer;color:#fff;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.b1{background:#0a2a5e}.b2{background:#1a7a2e}.b5{background:#128c4a}
+.wrap{max-width:100%;overflow:auto;touch-action:pan-x pan-y}
+.page{width:210mm;min-height:297mm;margin:0 auto;background:#fff;color:#000;padding:5mm 5mm 3mm;position:relative;box-shadow:0 0 12px rgba(0,0,0,.25);transform-origin:0 0;will-change:transform}
+.header{display:flex;justify-content:space-between;align-items:flex-start}
+.logo{font-weight:900;font-style:italic;font-size:22px;color:#0a2a5e;line-height:1}.logo span{display:block;font-style:normal;font-weight:400;font-size:11px;letter-spacing:1px;color:#0961e7}
+.center{text-align:center;flex:1}.center small{font-size:8px}.center h1{font-size:24px;color:#0a2a5e;margin:2px 0}.center b{font-size:10px}
+.right{text-align:right;font-size:10px;font-weight:700}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid #000;padding:3px 5px;font-size:10px;vertical-align:middle;color:#000}
+.label{background:#f2f2f2;font-weight:700;width:21%}
+input[type=text]{border:none;outline:none;width:100%;font-size:10px;background:transparent;color:#000}
+input[type=checkbox]{accent-color:#0a2a5e}
+.sec-title{font-size:10px;font-weight:800;color:#0a2a5e;margin:4px 0 2px}
+.job-desc-box{min-height:36px;line-height:1.35;font-size:10px;padding:4px 6px;border:1px solid #000;border-bottom:none;background:#fff;color:#000;outline:none;white-space:pre-wrap;word-break:break-word}
+.job-desc-box:focus{background:#fffbe6}
+.sec1 th{background:#0a2a5e;color:#fff;text-align:left}.sec1 .no{width:28px;text-align:center}
+.lsr-bar{background:#d9d9d9;text-align:center;font-weight:700;font-size:10px;padding:4px;border:1px solid #000;border-top:none}
+.lsr{display:flex}.lsr-item{flex:1;border:1px solid #000;border-top:none;border-left:none;text-align:center;padding:3px 1px;font-size:7.5px;line-height:1.05;min-width:0;cursor:pointer}
+.lsr-item:first-child{border-left:1px solid #000}.lsr-item.on{background:#fff3b0}
+.circle{width:24px;height:24px;border:2px solid #0a2a5e;border-radius:50%;margin:0 auto 2px;display:flex;align-items:center;justify-content:center;font-size:13px;background:#eef2ff}
+.bluebar{background:#1a4fa0;color:#fff;text-align:center;font-weight:700;font-size:9px;padding:4px}
+.bar{background:#0a2a5e;color:#fff;font-weight:800;font-size:11px;padding:4px 6px;display:flex;justify-content:space-between}.bar span{font-weight:400;font-size:8px;padding-top:2px}
+.team th{background:#0a2a5e;color:#fff;font-size:8px;padding:3px 1px;text-align:center}
+.team td{font-size:9px;padding:2px;text-align:center;height:20px}.team td:nth-child(2),.team td:nth-child(9){text-align:left}
+.sig-box{width:100%;height:20px;border:1px dashed #999;display:flex;align-items:center;justify-content:center;font-size:9px;color:#666;cursor:pointer;background:#fff;overflow:hidden}
+.sig-box img{width:100%;height:100%;object-fit:contain}
+.badge{position:absolute;top:6px;right:6px;background:#1a7a2e;color:#fff;font-weight:900;font-size:11px;padding:4px 10px;border-radius:20px;display:none;z-index:5}
+.footer{text-align:center;font-size:9px;font-style:italic;margin-top:3px}
+.locked input,.locked .lsr-item,.locked .job-desc-box{pointer-events:none}
+.saved{max-width:210mm;margin:14px auto;background:var(--card);padding:12px;border-radius:10px}
+.saved h3{margin-bottom:8px}.saved p{font-size:12px;color:var(--mut);margin-top:6px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:6px;border:1px solid var(--line);padding:8px;border-radius:8px;margin-bottom:6px;font-size:12px;flex-wrap:wrap}
+.item button{padding:8px 12px;font-weight:800;color:#fff;border:0;border-radius:8px;cursor:pointer;margin-left:4px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:999;padding:12px}.modal.open{display:flex}
+.box{background:#fff;color:#000;width:100%;max-width:520px;border-radius:14px;padding:14px;text-align:center}
+#zc{width:100%;height:220px;border:2px solid #0a2a5e;border-radius:10px;background:#fff;touch-action:none;display:block}
+.mb{display:flex;gap:10px;margin-top:12px}.mb button{flex:1;padding:13px;font-size:15px;font-weight:900;border:0;border-radius:10px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;display:none;z-index:1000}
+.zoomBtns{position:fixed;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px;z-index:998}
+.zoomBtns button{width:48px;height:48px;border-radius:50%;border:2px solid #0a2a5e;background:#fff;color:#0a2a5e;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.shareGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.shareGrid button{padding:12px;border-radius:10px;border:0;font-weight:800;cursor:pointer;font-size:13px;color:#fff}
+.s-wa{background:#25D366}.s-mail{background:#EA4335}.s-fb{background:#1877F2}.s-msg{background:#00B2FF}.s-pdf{background:#d93025}.s-doc{background:#2b579a}.s-dl{background:#0a7a3a}.s-nat{background:#333}
+@media print{.toolbar,.saved,.modal,.toast,.zoomBtns{display:none!important}.page{box-shadow:none;width:100%;margin:0;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="toolbar">
+<button class="b2" onclick="saveToLog()">💾 SAVE TO LOG</button>
+<button class="b1" onclick="newForm()">➕ New Form</button>
+<button class="b5" onclick="openShareModal(null)">📤 Share</button>
+</div>
+<div class="wrap" id="wrap"><div class="page" id="page">
+<div class="badge" id="badge">🔒 LOCKED</div>
+<div style="text-align:center"><small>NORTH FIELD PROJECT / ONSHORE LNG FACILITIES</small></div>
+<div class="header"><div class="logo">CTJV<span>ReachOut</span></div><div class="center"><h1>TASK INSTRUCTION FORM</h1><b>JOC # 800 8808 / 4474 5888</b></div><div class="right">S.C. + J.N.E</div></div>
+<table style="margin-top:4px">
+<tr><td class="label">Task Supervisor Name:</td><td><input type="text" id="sup"></td><td class="label">Date &amp; Time:</td><td><input type="text"></td></tr>
+<tr><td class="label">Specific Location:</td><td><input type="text" id="loc"></td><td class="label">Subcontractor Name:</td><td><input type="text"></td></tr>
+<tr><td class="label">PTW #:</td><td><input type="text"></td><td class="label">JSA #:</td><td><input type="text"></td></tr>
+</table>
+<div class="sec-title">1. JOB COVERED BY TASK INSTRUCTION</div>
+<div class="job-desc-box" id="jobDesc" contenteditable="true" data-placeholder="Write task / job covered details here (minimum 2 lines)..."></div>
+<table class="sec1">
+<tr><th class="no">No</th><th>Question</th><th>Answer</th></tr>
+<tr><td class="no">1.1</td><td>Which steps of the JSA cover the task today?</td><td>From Step No.: <input type="text" style="width:60px;border-bottom:1px solid #000"> To Step No.: <input type="text" style="width:60px;border-bottom:1px solid #000"></td></tr>
+<tr><td class="no">1.2</td><td>Are there any parts of the task not covered by the JSA?</td><td><input type="checkbox"> Yes <input type="checkbox"> No Remarks: <input type="text" style="width:55%"></td></tr>
+<tr><td class="no">1.3</td><td>Are there any other activities in the work location that may affect the planned work activity?</td><td><input type="checkbox"> Yes <input type="checkbox"> No Remarks: <input type="text" style="width:55%"></td></tr>
+<tr><td class="no">1.4</td><td>Do the Workers have the specific PPE required for the assigned task and is it in good condition.</td><td><input type="checkbox"> Yes <input type="checkbox"> No Remarks: <input type="text" style="width:55%"></td></tr>
+<tr><td class="no">1.5</td><td>Has Section 3 of the JSA (LMRA) been updated to reflect additional steps, hazards, mitigation measures or other activities impacting your work?</td><td><input type="checkbox"> Yes <input type="checkbox"> No Remarks: <input type="text" style="width:55%"></td></tr>
+<tr><td class="no">1.6</td><td>If work covered under PTW, has PTW Coordinator and Permit Issuer been informed of changes made?</td><td><input type="checkbox"> Yes <input type="checkbox"> No Remarks: <input type="text" style="width:55%"></td></tr>
+<tr><td class="no">1.7</td><td><b>QUALITY - Know your Quality Risk Areas</b></td><td>• Preservation • Cleanliness • Tightness • Interface • Competency<br>• Understand • Ask • Speak up</td></tr>
+<tr><td class="no">1.8</td><td><b>REACH OUT Moment</b></td><td><input type="text"></td></tr>
+</table>
+<div class="lsr-bar">Life Saving Rules - Select Life Saving that apply to the work activity or task</div>
+<div class="lsr">
+<div class="lsr-item" onclick="tg(this)"><div class="circle">📋</div>Work<br>Authorization</div>
+<div class="lsr-item" onclick="tg(this)"><div class="circle">🔥</div>Ignition<br>Sources</div>
+<div class="lsr-item" onclick="tg(this)"><div class="circle">⚡</div>Energy<br>Isolation</div>
+<div class="lsr-item" onclick="tg(this)"><div class="circle">◎</div>Gas<br>Test</div>
+<div class="lsr-item" onclick="tg(this)"><div class="circle">🚪</div>Confined<br>Space Entry</div>
+<div class="lsr-item" onclick="tg(this)"><div class="circle">⚙️</div>System<br>Override</div>
+<div class="lsr-item" onclick="tg(this)"><div class="circle">H</div>Working at<br>Height</div>
+<div class="lsr-item" onclick="tg(this)"><div class="circle">🏗️</div>Safe<br>Lifting</div>
+<div class="lsr-item" onclick="tg(this)"><div class="circle">🚗</div>Driving</div>
+<div class="lsr-item" onclick="tg(this)"><div class="circle">🚜</div>Working Around<br>Mobile Equipment</div>
+</div>
+<div class="bluebar">Hazards &amp; Mitigations for this task must be extracted from the approved JSA and communicated to ALL team members</div>
+<div class="bar"><span>2. TEAM MEMBERS</span><span>Tick members who require close supervision (CI: Chronic illness, NS/NIE: New at Site / New Inexperience Employee)</span></div>
+<table class="team" id="team"><tr><th>SN</th><th>NAME</th><th>BADGE</th><th>SIGN</th><th>CI</th><th>NS/NIE</th><th>BUDDY NO.</th><th>SN</th><th>NAME</th><th>BADGE</th><th>SIGN</th><th>CI</th><th>NS/NIE</th><th>BUDDY NO.</th></tr></table>
+<table><tr><td><b>Total Number of workers assigned to Task:</b> <input type="text" style="width:40%"></td><td><b>Nearest Safe Muster Point:</b> <input type="text" style="width:50%"></td></tr></table>
+<div class="bluebar">All team members who signed this TI are fully aware of Hazards &amp; Mitigations for this task</div>
+<div class="bar"><span>3. END OF SHIFT REVIEW</span><span></span></div>
+<table>
+<tr><td>Achieved todays Target? <input type="checkbox"> Yes <input type="checkbox"> No</td><td>Any Incident / Lessons Learnt <input type="checkbox"> Yes <input type="checkbox"> No</td></tr>
+<tr><td colspan="2">Details of Incident / Lessons Learnt?<br><input type="text" style="height:28px"></td></tr>
+<tr><td>If Incident reported, was it reported to the JOC? <input type="checkbox"> Yes <input type="checkbox"> No</td><td>Lessons Learnt Captured in Section 3 of JSA <input type="checkbox"> Yes <input type="checkbox"> No</td></tr>
+<tr><td>Task Supervisor Name: <input type="text"></td><td>Position: <input type="text"></td></tr>
+<tr><td>Signature: <div class="sig-box" id="boxSup" style="height:36px" onclick="openSig('boxSup')">✍️ CLICK TO SIGN</div></td><td>Date &amp; Time: <input type="text"></td></tr>
+</table>
+<div class="footer">Please send the completed document to SHES Department for records</div>
+</div></div>
+
+<div class="zoomBtns">
+<button onclick="zoomStep(0.15)" title="Zoom In">+</button>
+<button onclick="fitA4()" title="Fit A4" style="font-size:13px">A4</button>
+<button onclick="zoomStep(-0.15)" title="Zoom Out">-</button>
+</div>
+
+<div class="saved"><h3>📁 Log - Saved Forms</h3><div id="list"></div>
+<p>Rule: Fill the form, press SAVE TO LOG, it is stored in the Log. Press VIEW later to open it exactly as saved.</p></div>
+
+<div class="modal" id="modal"><div class="box"><h3>✍️ Sign here</h3>
+<p style="font-size:12px;color:#666;margin:6px 0">Sign in the large area with your finger or pen</p>
+<canvas id="zc" width="900" height="340"></canvas>
+<div class="mb"><button style="background:#eee" onclick="clr()">Clear</button><button style="background:#b00020;color:#fff" onclick="closeSig()">Cancel</button><button style="background:#1a7a2e;color:#fff" onclick="okSig()">OK - Save</button></div></div></div>
+
+<div class="modal" id="shareModal"><div class="box"><h3>📤 Share / Export Options</h3>
+<p style="font-size:12px;color:#666;margin-top:4px">কোথায় বা কীভাবে পাঠাতে/ডাউনলোড করতে চান তা নির্বাচন করুন:</p>
+<div class="shareGrid">
+  <button class="s-wa" onclick="optWhatsApp()">WhatsApp</button>
+  <button class="s-mail" onclick="optEmail()">Email / Gmail</button>
+  <button class="s-fb" onclick="optFacebook()">Facebook</button>
+  <button class="s-msg" onclick="optMessenger()">Messenger</button>
+  <button class="s-pdf" onclick="optPDF()">Convert to PDF</button>
+  <button class="s-doc" onclick="optWord()">Download Word</button>
+  <button class="s-dl" onclick="optHTML()">Download Form</button>
+  <button class="s-nat" onclick="optImageShare()">Image Share...</button>
+</div>
+<div class="mb"><button style="background:#eee" onclick="closeShareModal()">Close</button></div></div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var KEY='ctjv_forms_v2',locked=false,cur=null,box=null,drawing=false,last=null,mem=[],_shareTarget=null,_scale=1;
+var defaultTeam=[
+  ["MOHAMMAD UMAIR AHMED","93489"],
+  ["MD SOHEL SHORAF HOSSAIN","93485"],
+  ["WASIM RANA","106711"],
+  ["MD MOSHIN MIAH","83460"],
+  ["SYFUL ISLAM","81832"],
+  ["INTAZAR AHMED","79370"],
+  ["MANZUR ALAM MAZI SAMED","95529"],
+  ["SHAMIM HOSSAIN AZAHER","94511"],
+  ["REYAZAT ANSARI SHAUKAT ANSARI","80549"],
+  ["RASHID JAVED MUHAMMAD","83457"]
+];
+function escAttr(s){return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none'},2600)}
+function readList(){try{var v=localStorage.getItem(KEY);return v?JSON.parse(v):mem}catch(e){return mem}}
+function writeList(l){mem=l;try{localStorage.setItem(KEY,JSON.stringify(l));return true}catch(e){toast('Browser storage is blocked. Forms stay only while this page is open.');return false}}
+var team=document.getElementById('team');
+for(var r=0;r<7;r++){var tr=document.createElement('tr'),h='';
+for(var s=0;s<2;s++){var n=s==0?r+1:r+8;var m=defaultTeam[n-1]||['',''];h+='<td>'+n+'</td><td><input type="text" value="'+escAttr(m[0])+'"></td><td><input type="text" value="'+escAttr(m[1])+'"></td><td><div class="sig-box" id="box'+n+'" onclick="openSig(\'box'+n+'\')">✍️ SIGN</div></td><td><input type="checkbox"></td><td><input type="checkbox"></td><td><input type="text"></td>'}
+tr.innerHTML=h;team.appendChild(tr)}
+function tg(el){if(!locked)el.classList.toggle('on')}
+var zc=document.getElementById('zc'),ctx=zc.getContext('2d');
+ctx.strokeStyle='#000';ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';
+function pos(e){var b=zc.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:(t.clientX-b.left)*zc.width/b.width,y:(t.clientY-b.top)*zc.height/b.height}}
+function sd(e){e.preventDefault();drawing=true;last=pos(e)}
+function md(e){e.preventDefault();if(!drawing)return;var q=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(q.x,q.y);ctx.stroke();last=q}
+function ed(){drawing=false}
+zc.addEventListener('mousedown',sd);zc.addEventListener('mousemove',md);window.addEventListener('mouseup',ed);
+zc.addEventListener('touchstart',sd,{passive:false});zc.addEventListener('touchmove',md,{passive:false});zc.addEventListener('touchend',ed);
+function openSig(id){if(locked){toast('Form is LOCKED - no edit allowed');return}box=id;ctx.clearRect(0,0,zc.width,zc.height);document.getElementById('modal').classList.add('open')}
+function closeSig(){document.getElementById('modal').classList.remove('open');box=null}
+function clr(){ctx.clearRect(0,0,zc.width,zc.height)}
+function okSig(){if(!box)return;var b=document.getElementById(box),i=document.createElement('img');i.src=zc.toDataURL();b.innerHTML='';b.appendChild(i);closeSig();toast('Signature saved')}
+function snap(){var p=document.getElementById('page'),s={t:[],c:[],l:[],g:{},jd:document.getElementById('jobDesc').innerText||''};
+p.querySelectorAll('input[type=text]').forEach(function(i){s.t.push(i.value)});
+p.querySelectorAll('input[type=checkbox]').forEach(function(i){s.c.push(i.checked)});
+p.querySelectorAll('.lsr-item').forEach(function(i){s.l.push(i.classList.contains('on'))});
+p.querySelectorAll('.sig-box').forEach(function(b){var i=b.querySelector('img');if(i)s.g[b.id]=i.src});return s}
+function restore(s){var p=document.getElementById('page');
+document.getElementById('jobDesc').innerText=(s&&s.jd)||'';
+p.querySelectorAll('input[type=text]').forEach(function(i,k){i.value=(s.t&&s.t[k]!==undefined)?s.t[k]:''});
+p.querySelectorAll('input[type=checkbox]').forEach(function(i,k){i.checked=!!(s.c&&s.c[k])});
+p.querySelectorAll('.lsr-item').forEach(function(i,k){i.classList.toggle('on',!!(s.l&&s.l[k]))});
+p.querySelectorAll('.sig-box').forEach(function(b){if(s.g&&s.g[b.id]){b.innerHTML='';var i=document.createElement('img');i.src=s.g[b.id];b.appendChild(i)}else b.innerHTML=b.id==='boxSup'?'✍️ CLICK TO SIGN':'✍️ SIGN'})}
+function resetDefaults(){
+var inputs=document.getElementById('team').querySelectorAll('tr');
+for(var r=1;r<inputs.length;r++){
+  var tds=inputs[r].querySelectorAll('td');
+  for(var s=0;s<2;s++){
+    var baseIdx=s*7;
+    var sn=parseInt(tds[baseIdx].textContent,10);
+    var m=defaultTeam[sn-1]||['',''];
+    tds[baseIdx+1].querySelector('input').value=m[0];
+    tds[baseIdx+2].querySelector('input').value=m[1];
+  }
+}
+}
+function setLock(v){locked=v;var p=document.getElementById('page');p.classList.toggle('locked',v);document.getElementById('jobDesc').contentEditable=!v;p.querySelectorAll('input').forEach(function(i){i.disabled=v});document.getElementById('badge').style.display=v?'block':'none'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function saveToLog(){
+if(locked){toast('Already saved and locked. Press New Form for a new one.');return}
+var l=readList();if(l.length>=30){toast('Max 30 saved. Delete one first.');return}
+var id=Date.now();l.unshift({id:id,date:new Date().toLocaleString(),sup:document.getElementById('sup').value||'No Name',loc:document.getElementById('loc').value||'',d:snap()});
+writeList(l);cur=id;setLock(true);render();toast('Saved to Log')}
+function render(){var l=readList();document.getElementById('list').innerHTML=l.map(function(f,i){return '<div class="item"><span><b>'+(i+1)+'. '+esc(f.sup)+'</b> - '+esc(f.date)+'</span><span><button style="background:#0a2a5e" onclick="viewForm('+f.id+')">👁️ VIEW</button><button style="background:#128c4a" onclick="shareForm('+f.id+')">📤 SHARE</button><button id="del'+f.id+'" style="background:#b00020" onclick="delForm('+f.id+')">🗑️</button></span></div>'}).join('')||'No saved form yet. Fill the form and press SAVE TO LOG.'}
+function viewForm(id){var f=readList().filter(function(x){return x.id==id})[0];if(!f)return;cur=id;restore(f.d);setLock(true);window.scrollTo({top:0,behavior:'smooth'})}
+var pend=null;
+function delForm(id){var b=document.getElementById('del'+id);if(pend!==id){pend=id;b.textContent='Tap again to delete';setTimeout(function(){if(pend===id){pend=null;if(b)b.textContent='🗑️'}},3000);return}
+pend=null;writeList(readList().filter(function(x){return x.id!=id}));render();toast('Deleted')}
+function newForm(){restore({t:[],c:[],l:[],g:{},jd:''});resetDefaults();setLock(false);cur=null;window.scrollTo({top:0,behavior:'smooth'})}
+
+/* Mobile A4 Fit & Zoom */
+function applyScale(s){
+  var p=document.getElementById('page'), w=document.getElementById('wrap');
+  _scale=Math.min(3, Math.max(0.35, s));
+  p.style.transform='scale('+_scale+')';
+  w.style.height=(p.offsetHeight*_scale)+'px';
+}
+function fitA4(){
+  var p=document.getElementById('page'), w=document.getElementById('wrap');
+  var aw=w.clientWidth||(window.innerWidth-20), pw=p.offsetWidth;
+  if(aw<pw){ applyScale(aw/pw); }
+  else { _scale=1; p.style.transform=''; w.style.height=''; }
+}
+function zoomStep(d){ applyScale(_scale+d); }
+window.addEventListener('load', fitA4);
+window.addEventListener('resize', fitA4);
+(function(){
+  var w=document.getElementById('wrap'), ss=1, sd0=0, lt=0;
+  function dist(t){ return Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY); }
+  w.addEventListener('touchstart',function(e){ if(e.touches.length===2){ sd0=dist(e.touches); ss=_scale; } },{passive:true});
+  w.addEventListener('touchmove',function(e){ if(e.touches.length===2){ e.preventDefault(); applyScale(ss*(dist(e.touches)/sd0)); } },{passive:false});
+  w.addEventListener('touchend',function(e){
+    var now=Date.now();
+    if(now-lt<300 && e.touches.length===0){ if(_scale>1.05) fitA4(); else applyScale(1.5); }
+    lt=now;
+  });
+})();
+
+/* Share Modal & Options */
+function openShareModal(f){ _shareTarget=f||null; document.getElementById('shareModal').classList.add('open'); }
+function closeShareModal(){ document.getElementById('shareModal').classList.remove('open'); }
+function shareForm(id){ var f=readList().filter(function(x){return x.id==id})[0]; if(!f)return; viewForm(id); setTimeout(function(){ openShareModal(f); },250); }
+
+function txt(f){
+  var s=f?f.sup:(document.getElementById('sup').value||'No Name'),
+      d=f?f.date:new Date().toLocaleString(),
+      l=f?f.loc:document.getElementById('loc').value;
+  return 'Task Instruction Form - CTJV\nSupervisor: '+s+'\nDate: '+d+(l?'\nLocation: '+l:'');
+}
+function mk(){
+  var go=function(){
+    var p=document.getElementById('page'), prev=p.style.transform;
+    p.style.transform='none';
+    return html2canvas(p,{scale:2,backgroundColor:'#fff'}).then(function(c){
+      p.style.transform=prev;
+      return new Promise(function(r){c.toBlob(r,'image/png')});
+    }).then(function(b){ return new File([b],'Task-Instruction-Form.png',{type:'image/png'}); });
+  };
+  if(window.html2canvas) return go();
+  return new Promise(function(res,rej){
+    var s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+    s.onload=res; s.onerror=rej; document.head.appendChild(s);
+  }).then(go);
+}
+function wa(t){
+  var a=document.createElement('a');
+  a.href='https://wa.me/?text='+encodeURIComponent(t);
+  a.target='_blank'; a.rel='noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function optWhatsApp(){
+  var f=_shareTarget; closeShareModal();
+  var t=txt(f); toast('Preparing image for WhatsApp...');
+  mk().then(function(file){
+    if(navigator.canShare&&navigator.canShare({files:[file]})) return navigator.share({files:[file],text:t,title:'Task Instruction Form'});
+    wa(t);
+  }).catch(function(e){ if(e&&e.name==='AbortError')return; wa(t); });
+}
+function optImageShare(){
+  var f=_shareTarget; closeShareModal();
+  var t=txt(f); toast('Preparing image...');
+  mk().then(function(file){
+    if(navigator.canShare&&navigator.canShare({files:[file]})) return navigator.share({files:[file],text:t,title:'Task Instruction Form'});
+    toast('Direct image share not supported on this browser.');
+  }).catch(function(e){ if(e&&e.name==='AbortError')return; toast('Share cancelled or unavailable.'); });
+}
+function optEmail(){
+  var t=txt(_shareTarget); closeShareModal();
+  window.location.href='mailto:?subject='+encodeURIComponent('Task Instruction Form - CTJV')+'&body='+encodeURIComponent(t);
+}
+function optFacebook(){
+  var t=txt(_shareTarget); closeShareModal();
+  window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(window.location.href)+'&quote='+encodeURIComponent(t),'_blank','noopener');
+}
+function optMessenger(){
+  closeShareModal();
+  window.open('fb-messenger://share/?link='+encodeURIComponent(window.location.href),'_blank','noopener');
+}
+function optPDF(){
+  closeShareModal();
+  window.print();
+}
+function optWord(){
+  closeShareModal();
+  var content=document.getElementById('page').outerHTML;
+  var html='<html><head><meta charset="utf-8"><style>table{width:100%;border-collapse:collapse}td,th{border:1px solid #000;padding:3px;font-size:10px}</style></head><body>'+content+'</body></html>';
+  var blob=new Blob(['\ufeff',html],{type:'application/msword'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a'); a.href=url; a.download='Task-Instruction-Form.doc'; a.click();
+  URL.revokeObjectURL(url);
+}
+function optHTML(){
+  closeShareModal();
+  var blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a'); a.href=url; a.download='Task-Instruction-Form.html'; a.click();
+  URL.revokeObjectURL(url);
+}
+render();
+</script>
+</body>
+</html>
