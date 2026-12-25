@@ -1,1 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QatarEnergy – North Field East Project Onshore</title>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial,sans-serif}
+body{background:#cfd8e3;color:#0f172a}
+.app{max-width:480px;margin:auto;min-height:100vh;background:#e5ebf1}
+.screen{display:none;min-height:100vh;flex-direction:column;padding-bottom:60px}
+.screen.active{display:flex}
+.navy{background:#07264d;color:#fff}
+#welcome{justify-content:flex-end;text-align:center;padding:30px 20px;gap:12px;background:linear-gradient(rgba(3,15,36,.2),rgba(3,15,36,.95)),url("1000190818.webp") center/cover,#07264d}
+header{background:#07264d;color:#fff;padding:18px}
+header p{font-size:13px;color:#cbd5e1}
+button{border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:700;cursor:pointer}
+.main-btn{background:#0d8270;color:#fff;width:100%}
+.card{background:#fff;color:#0f172a;border-radius:18px;padding:16px;margin:14px;line-height:1.9}
+label{display:block;font-size:12px;font-weight:700;margin-top:8px}
+input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 14px}
+.grid a{background:#fff;border-radius:18px;padding:22px 8px;text-align:center;text-decoration:none;color:#0b223d;font-weight:800;box-shadow:0 6px 16px rgba(7,38,77,.1)}
+.grid a span{display:block;font-size:40px;margin-bottom:8px}
+.ticker{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#061f3f;color:#fff;padding:12px;overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;animation:move 20s linear infinite}
+@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+</style>
+</head>
+<body>
+<div class="app">
 
+<section id="welcome" class="screen navy">
+  <h1>Qatar LNG</h1>
+  <p>North Field East Project Onshore</p>
+  <button class="main-btn" onclick="show('login')">LOGIN</button>
+</section>
+
+<section id="login" class="screen">
+  <header><h2>Leader Login</h2><p>Enter your ID number to auto-fill details</p></header>
+  <form id="form" class="card">
+    <label>ID Number</label><input id="staffId" required oninput="autoFill()">
+    <label>Full Name</label><input id="name" required>
+    <label>Company Name</label><input id="company" value="QatarEnergy" required>
+    <label>Phone No.</label><input id="phone" type="tel" required>
+    <label>Blood Group</label>
+    <select id="bloodGroup"><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select>
+    <label>Designation</label>
+    <select id="designation"><option>Lead Electrical Engineer</option><option>Electrical Supervisor</option><option>HSE Officer</option><option>Project Engineer</option><option>Operations Technician</option></select>
+    <label>Department</label>
+    <select id="department"><option>Onshore Operations</option><option>Electrical &amp; Instrumentation</option><option>Lighting &amp; Small Power</option><option>HSE &amp; Safety</option><option>Project Management</option></select>
+    <label>ID Expiry Date</label><input id="expiryDate" type="date" required>
+    <label>Email Address</label><input id="email" type="email" required>
+    <label>Password</label><input id="password" type="password" minlength="6" required>
+    <p id="error" style="color:#dc2626;font-size:13px"></p>
+    <button class="main-btn">Verify &amp; Save Session</button>
+  </form>
+</section>
+
+<section id="dashboard" class="screen">
+  <header><h2>QatarEnergy</h2><p>North Field East Project Onshore</p></header>
+  <div class="card" onclick="show('idcard')"><b id="dashName"></b><br><span id="dashId"></span><br><small>Tap to view Digital ID</small></div>
+  <div class="grid">
+    <a href="attendance.html"><span>🗓️</span>Daily Attendance</a>
+    <a href="tbt.html"><span>📋</span>TBT Report</a>
+    <a href="life-save-rule.html"><span>🛟</span>Life Saving Rules</a>
+    <a href="jsa.html"><span>⚠️</span>JSA Article</a>
+    <a href="sld-power.html"><span>💡</span>Light SLD</a>
+    <a href="motor-id.html"><span>⚙️</span>Motor ID</a>
+    <a href="database.html"><span>🗄️</span>Database</a>
+    <a href="helpline.html"><span>🎧</span>Help Line</a>
+  </div>
+  <div class="ticker"><div>NFE Onshore project • Work safely • Attend the daily safety briefing</div></div>
+</section>
+
+<section id="idcard" class="screen navy">
+  <header><h2>Digital ID Card</h2></header>
+  <div class="card" id="details"></div>
+  <div style="padding:14px">
+    <button class="main-btn" onclick="show('dashboard')">← Back to Dashboard</button><br><br>
+    <button style="width:100%;background:#dc2626;color:#fff" onclick="logout()">Log Out</button>
+  </div>
+</section>
+
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const fields = ["staffId","name","company","phone","bloodGroup","designation","department","expiryDate","email"];
+const labels = ["ID Number","Name","Company","Phone","Blood Group","Designation","Department","Expiry Date","Email"];
+
+let auth = null, db = null;
+try {
+  firebase.initializeApp({
+    apiKey: "AIzaSyCs3ya46OYMsum9xQ_81_JjczcS9I49X4c",
+    authDomain: "qatar-lng-live.firebaseapp.com",
+    databaseURL: "https://qatar-lng-live-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "qatar-lng-live",
+    storageBucket: "qatar-lng-live.firebasestorage.app",
+    messagingSenderId: "348730437619",
+    appId: "1:348730437619:web:4b7335af20d45dd57fec86",
+    measurementId: "G-X9TR2WNQEK"
+  });
+  auth = firebase.auth();
+  db = firebase.firestore();
+} catch (e) { console.error(e); }
+
+function show(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
+  window.scrollTo(0, 0);
+}
+
+// Fill the form from details saved earlier on this device
+function autoFill() {
+  const saved = JSON.parse(localStorage.getItem("qe_worker_dir") || "{}")[$("staffId").value.trim()];
+  if (saved) fields.slice(1).forEach(f => { if (saved[f]) $(f).value = saved[f]; });
+}
+
+function fillProfile(user) {
+  $("dashName").textContent = user.name;
+  $("dashId").textContent = "ID: " + user.staffId;
+  $("details").textContent = "";
+  fields.forEach((f, i) => {
+    const row = document.createElement("div");
+    row.textContent = labels[i] + ": " + (user[f] || "-");
+    $("details").appendChild(row);
+  });
+}
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("error").textContent = "";
+  const user = {};
+  fields.forEach(f => user[f] = $(f).value.trim());
+  try {
+    if (!auth) throw new Error("No connection to login server");
+    let cred;
+    try { cred = await auth.signInWithEmailAndPassword(user.email, $("password").value); }
+    catch { cred = await auth.createUserWithEmailAndPassword(user.email, $("password").value); }
+    try { await db.collection("users").doc(cred.user.uid).set(user, { merge: true }); }
+    catch (err) { console.error(err); }
+  } catch (err) {
+    $("error").textContent = "Login failed. Check your email, password and internet.";
+    return;
+  }
+  localStorage.setItem("qe_user", JSON.stringify(user));
+  localStorage.setItem("qe_logged_in", "1");
+  const dir = JSON.parse(localStorage.getItem("qe_worker_dir") || "{}");
+  dir[user.staffId] = user;
+  localStorage.setItem("qe_worker_dir", JSON.stringify(dir));
+  $("password").value = "";
+  fillProfile(user);
+  show("dashboard");
+});
+
+function logout() {
+  if (auth) auth.signOut();
+  localStorage.removeItem("qe_logged_in");
+  show("welcome");
+}
+
+const cached = localStorage.getItem("qe_user");
+if (localStorage.getItem("qe_logged_in") === "1" && cached) {
+  fillProfile(JSON.parse(cached));
+  show("dashboard");
+} else {
+  show("welcome");
+}
+</script>
+</body>
+</html>
