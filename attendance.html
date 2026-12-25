@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <head class="app-header">
+  <button class="btn-ghost-dark" onclick="history.back()">
+    ← Back
+  </button>
+</head>
+
+  <style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0,user-scalable=yes">
+<title>Day Work Sheet - 30 Forms</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{background:#e9e9e9;padding:10px}
+.app{max-width:900px;margin:0 auto}
+.topbar{background:#0a7a3a;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;gap:8px;flex-wrap:wrap;margin:-8mm -8mm 6mm -8mm}.topbar b{font-size:16px}.topbar span{font-size:13px;font-weight:700}
+.page{background:#fff;width:210mm;min-height:297mm;margin:0 auto;padding:8mm 8mm 6mm;box-shadow:0 0 12px rgba(0,0,0,.2)}
+.header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #000;padding-bottom:6px}
+.logo{font-weight:900;font-style:italic;font-size:30px;color:#0a2a8a;line-height:.9}
+.logo span{font-style:normal;font-size:12px;letter-spacing:1px;color:#0a2a8a}
+.right{font-size:11px;text-align:right;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+td,th{border:1px solid #000;padding:5px 4px;font-size:11px;vertical-align:middle}
+th{background:#f2f2f2;text-align:center}
+.center{text-align:center;font-weight:800}
+input{border:none;outline:none;width:100%;font-size:11px;background:transparent}
+input:focus{background:#fff8c5}
+.note{font-size:10px;line-height:1.5;margin-top:6px;border:1px solid #000;padding:6px}
+.approval{display:flex}.approval>div{flex:1;border:1px solid #000;padding:6px;font-size:11px;line-height:1.7}.approval>div+div{border-left:none}
+.foot{font-size:9px;line-height:1.4;margin-top:6px;text-align:justify}
+.actions{display:flex;gap:10px;justify-content:center;padding:14px;background:#fff;border-radius:0 0 12px 12px;max-width:210mm;margin:0 auto;flex-wrap:wrap}
+.actions button{flex:1;min-width:140px;padding:12px;border-radius:10px;border:1px solid #0a7a3a;font-weight:800;cursor:pointer}
+.save{background:#0a7a3a;color:#fff}.new{background:#eaffef;color:#0a7a3a}.hist{background:#f2f2f2;color:#333}
+.history{max-width:210mm;margin:10px auto;background:#fff;padding:12px;border-radius:12px}
+.history h3{font-size:14px;margin-bottom:8px}
+.hrow{padding:8px;border:1px solid #ddd;border-radius:8px;margin-bottom:6px;font-size:12px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow button{padding:6px 10px;border-radius:8px;border:1px solid #0a7a3a;background:#eaffef;font-weight:700;cursor:pointer}
+.hrow button.del{background:#ffecec;border-color:#c00;color:#c00}
+.sigImg{max-width:90px;max-height:28px;display:block}
+.signBtn{width:100%;padding:6px;border:1px dashed #0a7a3a;background:#eaffef;border-radius:6px;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;z-index:99;padding:12px}
+.modal.open{display:flex}.pad{background:#fff;width:min(92vw,560px);border-radius:16px;padding:18px}
+#sigCanvas{width:100%;height:220px;border:1px solid #ccc;border-radius:10px;background:#fff;touch-action:none;cursor:crosshair}
+.padRow{display:flex;gap:10px;margin-top:12px}.padRow button{flex:1;padding:12px;border-radius:10px;font-weight:800;cursor:pointer}
+.cancel{background:#fff;border:1px solid #ccc}.confirm{background:#0a7a3a;color:#fff;border:1px solid #0a7a3a}
+.viewModal .pad{width:min(96vw,860px);max-height:92vh;overflow:auto}
+.viewModal .page{width:100%;min-height:auto;box-shadow:none;padding:12px}
+.viewModal input{pointer-events:none}
+@media print{body{background:#fff;padding:0}.app,.topbar,.actions,.history,.modal{display:none!important}.page{box-shadow:none;width:100%;margin:0;transform:none!important}}
+.zoomWrap{overflow:auto;touch-action:pan-x pan-y;max-width:100%}.page{transform-origin:0 0;will-change:transform}
+.zoomBtns{position:fixed;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px;z-index:999}.zoomBtns button{width:52px;height:52px;border-radius:50%;border:2px solid #0a7a3a;background:#fff;color:#0a7a3a;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}@media print{.zoomBtns{display:none!important}}#f_date,#f_d1,#f_d2,#f_d3{border:1px solid #999!important;padding:4px;border-radius:4px;background:#fff!important;min-height:22px}
+/* Share Modal Style */
+.shareGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.shareGrid button{padding:12px;border-radius:10px;border:1px solid #ddd;font-weight:700;cursor:pointer;font-size:13px;color:#fff}
+.s-wa{background:#25D366}.s-mail{background:#EA4335}.s-fb{background:#1877F2}.s-msg{background:#00B2FF}.s-pdf{background:#d93025}.s-doc{background:#2b579a}.s-dl{background:#0a7a3a}.s-nat{background:#333}
+</style></head><body>
+<div class="app">
+<div class="zoomWrap" id="zoomWrap"><div class="page" id="page">
+<div class="topbar"><b>Day Work Sheet</b><span id="counter">Saved: 0 / 30</span></div>
+<div class="header"><div class="logo"><span contenteditable="true" id="f_logo">CTJV</span><span><br>ReachOut</span></div>
+<div class="right"><b>Attachment-27 (1/2)</b><br><span contenteditable="true" id="f_sup">SUP... UMAIR AHMED MOHAMMED</span></div></div>
+<table>
+<tr><td style="width:65%"><b>Project Name:</b> <span contenteditable="true" id="f_proj">NORTH FIELD EAST ONSHORE PROJECT EPC-1 PACKAGE</span></td><td rowspan="2"><b>DATE OF EXECUTION:</b> <input type="text" id="f_date" placeholder="DD/MM/YYYY" inputmode="numeric"></td></tr>
+<tr><td><b>Subcontract NO:</b> <span contenteditable="true" id="f_subno">NFE-0SA-302</span></td></tr>
+<tr><td><b>Subcontract Title:</b> <span contenteditable="true" id="f_title">supply of construction services to the NFE EPC-1 JOBSITE</span></td><td><b>AREA</b> <input id="f_area" value="ELECTRICAL"></td></tr>
+<tr><td colspan="2"><b>Subcontractor Name:</b> <span contenteditable="true" id="f_subname">DANWAY QATAR</span></td></tr>
+<tr><td colspan="2"><b>DESCRIPTION OF WORK:</b> <span contenteditable="true" id="f_desc">SUPPLY OF SKILLED WORKERS (E&amp;I)</span></td></tr>
+</table>
+<div class="center" style="margin-top:8px">DAY WORK SHEET (CONSTRUCTION)</div>
+<table><tr><td><b>INSTRUCTION REFERENCE (Change Order / Letter No):</b> <input id="f_instr" placeholder="........................"></td></tr></table>
+<div class="center">A - LABOR</div>
+<table id="laborTable"><tr><th style="width:28px">No.</th><th>Name</th><th>Trade</th><th>ID Card Number</th><th colspan="2">Hours Worked</th><th>Signature</th><th>Remarks</th></tr><tr><th></th><th></th><th></th><th></th><th>regular</th><th>OT</th><th></th><th></th></tr></table>
+<table><tr><td style="text-align:right"><b>TOTAL</b></td><td style="width:80px"><input id="f_totR"></td><td style="width:80px"><input id="f_totOT"></td><td></td><td></td></tr></table>
+<div class="note"><b>B - Site Concern</b><br><b>Note:</b> <span contenteditable="true" id="f_note">@ PUNCH CLOSING ACTIVITY @ WELDING OUTLET -PJB, OP-SOCKET, MJB, LIGHTING CENOPY INSTALLATION @ EARTHING &amp; BONDING, TAG INSTALLATION, TOUCH-UP PAINT, GERNAL HOUSE KEEPING @ SILICON SEALEANT TO BE APPLIED ON GLAND BOX</span></div>
+<div class="approval">
+<div><b>Submitted by:</b> <span contenteditable="true" id="f_subby">...ARRON</span><br>(Instrumentation Engineer)<br>Date: <input type="text" id="f_d1" placeholder="DD/MM/YYYY" inputmode="numeric"><br>For Subcontractor</div>
+<div><b>Technical Approval</b><br><b>Approved by:</b> <span contenteditable="true" id="f_ap1">Abdu samad</span><br>(Area supervisor / construction manager)<br>Date: <input type="text" id="f_d2" placeholder="DD/MM/YYYY" inputmode="numeric"><br>For Tekfen</div>
+<div><b>Technical Approval</b><br><b>Approved by:</b> <span contenteditable="true" id="f_ap2">...BUU...</span><br>(Area Supervisor / Construction Manager)<br>Date: <input type="text" id="f_d3" placeholder="DD/MM/YYYY" inputmode="numeric"><br>For Contractor</div>
+</div>
+<div class="foot">NOTE: Signature by Contractor personnel for Technical Approval shall not constitute formal approval that the work is an addition to the Subcontract nor affects the Contract Price, and shall not be taken as Contractor's approval of the applicable rates and/or amount. The signature for Technical Approval by Contractor is solely confirmation that the work has been carried out and that the man hours, Construction Equipment and materials are correct, and shall not be taken as Contractor's approval of the applicable rates and/or amount.</div>
+</div>
+</div><div class="actions">
+<button class="save" onclick="saveLock()">Save to Lock (Up to 30)</button>
+<button class="new" style="background:#1877F2;color:#fff;border-color:#1877F2" onclick="openShareMenu()">Share / Export</button><button class="new" onclick="newFile()">+ New File</button>
+<button class="hist" onclick="toggleHistory()">History / View (30)</button>
+</div>
+<div class="history" id="historyBox"><h3>History - Saved Forms (Saved files cannot be edited, View only)</h3><div id="historyList"></div><p style="font-size:12px;color:#666">Saved files cannot be edited. Signatures can be seen in View. Press New File to create a new file.</p></div>
+</div>
+<div class="modal" id="sigModal"><div class="pad"><h2>Signature</h2><p style="margin:8px 0">Draw your signature below:</p><canvas id="sigCanvas" width="500" height="220"></canvas><div class="padRow"><button class="cancel" onclick="closeSig()">Cancel</button><button class="cancel" onclick="clearCanvas()">Clear</button><button class="confirm" onclick="confirmSig()">Confirm</button></div></div></div>
+<div class="modal viewModal" id="viewModal"><div class="pad"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="viewTitle">Saved Form</h2><button class="cancel" onclick="closeView()" style="padding:8px 14px">Close</button></div><p style="font-size:12px;color:#c00;font-weight:700;margin:6px 0">LOCKED - No one can edit | Signatures can be seen</p><div id="viewContent"></div></div></div>
+
+<!-- Share Menu Modal -->
+<div class="modal" id="shareModal"><div class="pad"><h2>Share / Export Options</h2><p style="font-size:12px;color:#555;margin-top:4px">আপনি কী করতে চান তা নির্বাচন করুন:</p>
+<div class="shareGrid">
+  <button class="s-wa" onclick="shareWhatsApp();closeShareMenu()">WhatsApp</button>
+  <button class="s-mail" onclick="shareEmail();closeShareMenu()">Email / Gmail</button>
+  <button class="s-pdf" onclick="exportPDF();closeShareMenu()">Convert to PDF</button>
+  <button class="s-doc" onclick="downloadWord();closeShareMenu()">Download Word</button>
+  <button class="s-nat" onclick="nativeShare();closeShareMenu()">More Share...</button>
+</div>
+<div class="padRow"><button class="cancel" onclick="closeShareMenu()">Close</button></div></div></div>
+
+<script>
+const KEY='ctjv_daywork_30_v1';
+const names=[["MOHAMMAD UMAIR AHMED","ELE-SUPERVISOR","93489"],["MD SOHEL SHORAF HOSSAIN","ELECTRICIAN","93485"],["WASIM RANA","ELECTRICIAN","106711"],["MD MOSHIN MIAH","FITTER","83460"],["SYFUL ISLAM","FITTER","81832"],["INTAZAR AHMED","ELECTRICAL","79370"],["MANZUR ALAM MAZI SAMED","ELECTRICIAN","95529"],["SHAMIM HOSSAIN AZAHER","FITTER","94511"],["REYAZAT ANSARI SHAUKAT ANSARI","ELECTRICIAN","80549"],["RASHID JAVED MUHAMMAD","ELECTRICIAN","83457"]];
+const t=document.getElementById('laborTable');
+function buildRows(data){
+  t.querySelectorAll('tr.lrow').forEach(e=>e.remove());
+  for(let i=0;i<23;i++){
+    const d=(data&&data.rows&&data.rows[i])||{};
+    const base=names[i]||["","",""];
+    const tr=document.createElement('tr'); tr.className='lrow';
+    tr.innerHTML=`<td class="center">${i+1}</td>
+    <td contenteditable="true" class="c-name">${d.name||base[0]}</td>
+    <td contenteditable="true" class="c-trade">${d.trade||base[1]}</td>
+    <td contenteditable="true" class="c-id">${d.id||base[2]}</td>
+    <td><input class="c-reg" value="${d.reg||''}"></td><td><input class="c-ot" value="${d.ot||''}"></td>
+    <td class="c-sigcell">${d.sig?`<img class="sigImg" src="${d.sig}"><button class="signBtn" onclick="openSig(this)">Re-Sign</button>`:`<button class="signBtn" onclick="openSig(this)">Sign</button>`}</td>
+    <td contenteditable="true" class="c-rem">${d.rem||''}</td>`;
+    t.appendChild(tr);
+  }
+}
+buildRows(null);
+function getData(){
+  const rows=[...document.querySelectorAll('tr.lrow')].map(tr=>({name:tr.querySelector('.c-name').innerText.trim(),trade:tr.querySelector('.c-trade').innerText.trim(),id:tr.querySelector('.c-id').innerText.trim(),reg:tr.querySelector('.c-reg').value,ot:tr.querySelector('.c-ot').value,rem:tr.querySelector('.c-rem').innerText.trim(),sig:tr.querySelector('.sigImg')?tr.querySelector('.sigImg').src:''}));
+  const val=id=>document.getElementById(id).value||'';
+  const txt=id=>document.getElementById(id).innerText.trim();
+  return {logo:txt('f_logo'),sup:txt('f_sup'),proj:txt('f_proj'),subno:txt('f_subno'),title:txt('f_title'),area:val('f_area'),subname:txt('f_subname'),desc:txt('f_desc'),date:val('f_date'),instr:val('f_instr'),totR:val('f_totR'),totOT:val('f_totOT'),note:txt('f_note'),subby:txt('f_subby'),ap1:txt('f_ap1'),ap2:txt('f_ap2'),d1:val('f_d1'),d2:val('f_d2'),d3:val('f_d3'),rows,savedAt:new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})};
+}
+var _memForms=null;
+function getAll(){try{var v=JSON.parse(localStorage.getItem(KEY)); if(v && v.length) return v; if(_memForms) return _memForms; return v||[]}catch(e){ return _memForms||[] }}
+function setAll(a){ _memForms=a; try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){} renderHistory(); }
+function saveLock(){
+  try{
+    const all=getAll();
+    if(all.length>=30){alert('30 forms are full! Delete one and save again.');return}
+    const d=getData(); all.push(d); setAll(all);
+    alert('Saved & Locked! '+(all.length)+' / 30 - This file cannot be edited. Signatures can be seen in View.');
+    newFile();
+  }catch(e){ alert('Save error: '+e.message); }
+}
+function newFile(){ buildRows(null); ['f_date','f_instr','f_totR','f_totOT','f_d1','f_d2','f_d3'].forEach(id=>document.getElementById(id).value=''); document.getElementById('f_note').innerText='@ PUNCH CLOSING ACTIVITY @ WELDING OUTLET -PJB, OP-SOCKET, MJB, LIGHTING CENOPY INSTALLATION @ EARTHING & BONDING, TAG INSTALLATION, TOUCH-UP PAINT, GERNAL HOUSE KEEPING @ SILICON SEALEANT TO BE APPLIED ON GLAND BOX'; window.scrollTo({top:0,behavior:'smooth'}); }
+function toggleHistory(){const b=document.getElementById('historyBox');b.scrollIntoView({behavior:'smooth'});renderHistory()}
+function renderHistory(){
+  const all=getAll(); document.getElementById('counter').textContent='Saved: '+all.length+' / 30';
+  const list=document.getElementById('historyList');
+  if(!all.length){list.innerHTML='<p style="color:#666;font-size:12px">No form saved yet.</p>';return}
+  list.innerHTML=all.map((f,i)=>`<div class="hrow"><span><b>${i+1}.</b> ${f.savedAt} - ${f.area||'ELECTRICAL'} - ${f.date||''} - Locked</span><span><button onclick="viewForm(${i})">View</button> <button onclick="printForm(${i})">Print</button> <button class="del" onclick="delForm(${i})">Delete</button></span></div>`).join('');
+}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function viewForm(i){
+  const f=getAll()[i]; if(!f) return;
+  document.getElementById('viewTitle').textContent='Form '+(i+1)+' - '+f.savedAt+' - LOCKED';
+  const rows=f.rows.map((r,j)=>`<tr><td class="center">${j+1}</td><td>${esc(r.name)}</td><td>${esc(r.trade)}</td><td>${esc(r.id)}</td><td>${esc(r.reg)}</td><td>${esc(r.ot)}</td><td>${r.sig?`<img class="sigImg" src="${r.sig}">`:'-'}</td><td>${esc(r.rem)}</td></tr>`).join('');
+  document.getElementById('viewContent').innerHTML=`<div class="page" style="width:100%;min-height:auto"><div class="header"><div class="logo">${esc(f.logo)}<span><br>ReachOut</span></div><div class="right"><b>Attachment-27 (1/2)</b><br>${esc(f.sup)}</div></div>
+  <table><tr><td><b>Project:</b> ${esc(f.proj)}</td><td><b>DATE:</b> ${esc(f.date)}</td></tr><tr><td><b>Subcontract NO:</b> ${esc(f.subno)}</td><td><b>AREA:</b> ${esc(f.area)}</td></tr><tr><td colspan="2"><b>Subcontractor:</b> ${esc(f.subname)}</td></tr><tr><td colspan="2"><b>DESCRIPTION:</b> ${esc(f.desc)}</td></tr><tr><td colspan="2"><b>INSTRUCTION:</b> ${esc(f.instr)}</td></tr></table>
+  <div class="center" style="margin-top:8px">DAY WORK SHEET (CONSTRUCTION) - A LABOR</div>
+  <table><tr><th>No.</th><th>Name</th><th>Trade</th><th>ID</th><th>regular</th><th>OT</th><th>Signature</th><th>Remarks</th></tr>${rows}</table>
+  <table><tr><td style="text-align:right"><b>TOTAL</b></td><td>${esc(f.totR)}</td><td>${esc(f.totOT)}</td><td></td></tr></table>
+  <div class="note"><b>B - Site Concern:</b> ${esc(f.note)}</div>
+  <div class="approval"><div>Submitted: ${esc(f.subby)}<br>Date: ${esc(f.d1)}</div><div>Approved: ${esc(f.ap1)}<br>Date: ${esc(f.d2)}<br>For Tekfen</div><div>Approved: ${esc(f.ap2)}<br>Date: ${esc(f.d3)}<br>For Contractor</div></div></div>`;
+  document.getElementById('viewModal').classList.add('open');
+}
+function closeView(){document.getElementById('viewModal').classList.remove('open')}
+function delForm(i){if(!confirm('Delete this form?'))return;const a=getAll();a.splice(i,1);setAll(a)}
+function printForm(i){viewForm(i);setTimeout(()=>window.print(),300)}
+let currentBtn=null;
+function openSig(btn){currentBtn=btn;document.getElementById('sigModal').classList.add('open');clearCanvas()}
+function closeSig(){document.getElementById('sigModal').classList.remove('open')}
+function confirmSig(){
+  if(currentBtn){
+    const img=document.createElement('img'); img.className='sigImg'; img.src=cv.toDataURL('image/png');
+    const cell=currentBtn.closest('td'); cell.innerHTML=''; cell.appendChild(img);
+    const b=document.createElement('button'); b.className='signBtn'; b.textContent='Re-Sign'; b.onclick=()=>openSig(b); cell.appendChild(b);
+  } closeSig();
+}
+const cv=document.getElementById('sigCanvas'),ctx=cv.getContext('2d');let drawing=false;
+function pos(e){const r=cv.getBoundingClientRect();const p=e.touches?e.touches[0]:e;return{x:(p.clientX-r.left)*cv.width/r.width,y:(p.clientY-r.top)*cv.height/r.height}}
+function clearCanvas(){ctx.clearRect(0,0,cv.width,cv.height);ctx.strokeStyle='#000';ctx.lineWidth=2;ctx.lineCap='round'}
+clearCanvas();
+cv.addEventListener('mousedown',e=>{drawing=true;ctx.beginPath();const p=pos(e);ctx.moveTo(p.x,p.y)});
+cv.addEventListener('mousemove',e=>{if(!drawing)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke()});
+window.addEventListener('mouseup',()=>drawing=false);
+cv.addEventListener('touchstart',e=>{e.preventDefault();drawing=true;ctx.beginPath();const p=pos(e);ctx.moveTo(p.x,p.y)},{passive:false});
+cv.addEventListener('touchmove',e=>{e.preventDefault();if(!drawing)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke()},{passive:false});
+cv.addEventListener('touchend',()=>drawing=false);
+renderHistory();
+</script>
+<script>
+/* Auto Fit A4 to Mobile Screen & Zoom Controls */
+var _zoomScale=1;
+function applyZoom(s){
+  var page=document.getElementById('page');
+  var wrap=document.getElementById('zoomWrap');
+  _zoomScale=Math.min(3, Math.max(0.35, s));
+  page.style.transform='scale('+_zoomScale+')';
+  wrap.style.height=(page.offsetHeight*_zoomScale)+'px';
+}
+function fitToScreen(){
+  var page=document.getElementById('page');
+  var wrap=document.getElementById('zoomWrap');
+  var availW=wrap.clientWidth || (window.innerWidth-20);
+  var pageW=page.offsetWidth;
+  if(availW < pageW){
+    applyZoom(availW / pageW);
+  } else {
+    _zoomScale=1;
+    page.style.transform='';
+    wrap.style.height='';
+  }
+}
+window.addEventListener('load', fitToScreen);
+window.addEventListener('resize', fitToScreen);
+
+(function(){
+  var wrap=document.getElementById('zoomWrap');
+  var startScale=1, startDist=0;
+  function dist(t){ return Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY); }
+  wrap.addEventListener('touchstart',function(e){
+    if(e.touches.length===2){ startDist=dist(e.touches); startScale=_zoomScale; }
+  },{passive:true});
+  wrap.addEventListener('touchmove',function(e){
+    if(e.touches.length===2){
+      e.preventDefault();
+      var d=dist(e.touches);
+      applyZoom(startScale * (d/startDist));
+    }
+  },{passive:false});
+  var lastTap=0;
+  wrap.addEventListener('touchend',function(e){
+    var now=Date.now();
+    if(now-lastTap<300 && e.touches.length===0){
+      if(_zoomScale > 1.05) fitToScreen();
+      else applyZoom(1.5);
+    }
+    lastTap=now;
+  });
+})();
+</script>
+<div class="zoomBtns">
+  <button onclick="zoomInOut(0.15)" title="Zoom In">+</button>
+  <button onclick="fitToScreen()" title="Fit A4" style="font-size:13px">A4</button>
+  <button onclick="zoomInOut(-0.15)" title="Zoom Out">-</button>
+</div>
+<script>
+function zoomInOut(d){ applyZoom(_zoomScale + d); }
+</script>
+<script>
+(function(){
+  var wrap=document.getElementById('zoomWrap');
+  var isDown=false, sx=0, sy=0, sl=0, st=0;
+  wrap.addEventListener('touchstart',function(e){
+    if(e.touches.length===1){
+      isDown=true; sx=e.touches[0].clientX; sy=e.touches[0].clientY; sl=wrap.scrollLeft; st=wrap.scrollTop;
+    }
+  },{passive:true});
+  wrap.addEventListener('touchmove',function(e){
+    if(isDown && e.touches.length===1){
+      wrap.scrollLeft = sl - (e.touches[0].clientX - sx);
+      wrap.scrollTop = st - (e.touches[0].clientY - sy);
+    }
+  },{passive:true});
+  wrap.addEventListener('touchend',function(){ isDown=false; });
+  wrap.addEventListener('mousedown',function(e){
+    isDown=true; sx=e.clientX; sy=e.clientY; sl=wrap.scrollLeft; st=wrap.scrollTop;
+  });
+  window.addEventListener('mousemove',function(e){
+    if(!isDown) return;
+    wrap.scrollLeft = sl - (e.clientX - sx);
+    wrap.scrollTop = st - (e.clientY - sy);
+  });
+  window.addEventListener('mouseup',function(){ isDown=false; });
+})();
+</script>
+<script>
+/* Share & Export Functions */
+function openShareMenu(){ document.getElementById('shareModal').classList.add('open'); }
+function closeShareMenu(){ document.getElementById('shareModal').classList.remove('open'); }
+
+function buildShareText(){
+  var d=getData();
+  var lines=[];
+  lines.push('DAY WORK SHEET - '+(d.area||'ELECTRICAL'));
+  lines.push('Project: '+(d.proj||''));
+  lines.push('Date: '+(d.date||'')+' | Subcontract: '+(d.subno||''));
+  lines.push('Subcontractor: '+(d.subname||''));
+  d.rows.forEach(function(r,i){ if(r.name) lines.push((i+1)+'. '+r.name+' - '+r.trade+' - ID:'+r.id); });
+  return lines.join('\n');
+}
+function shareWhatsApp(){
+  window.open('https://wa.me/?text='+encodeURIComponent(buildShareText()),'_blank');
+}
+function shareEmail(){
+  var d=getData();
+  var subj='Day Work Sheet - '+(d.date||'');
+  window.location.href='mailto:?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(buildShareText());
+}
+function shareFacebook(){
+  window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(window.location.href)+'&quote='+encodeURIComponent(buildShareText()),'_blank');
+}
+function shareMessenger(){
+  window.open('fb-messenger://share/?link='+encodeURIComponent(window.location.href),'_blank');
+}
+function exportPDF(){
+  window.print();
+}
+function downloadWord(){
+  var content=document.getElementById('page').outerHTML;
+  var html='<html><head><meta charset="utf-8"><style>table{width:100%;border-collapse:collapse}td,th{border:1px solid #000;padding:4px;font-size:11px}</style></head><body>'+content+'</body></html>';
+  var blob=new Blob(['\ufeff', html],{type:'application/msword'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a'); a.href=url; a.download='DayWorkSheet.doc'; a.click();
+  URL.revokeObjectURL(url);
+}
+function downloadHTML(){
+  var blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a'); a.href=url; a.download='DayWorkSheet.html'; a.click();
+  URL.revokeObjectURL(url);
+}
+function nativeShare(){
+  if(navigator.share){
+    navigator.share({title:'Day Work Sheet',text:buildShareText(),url:window.location.href}).catch(function(){});
+  } else {
+    alert(' WhatsApp, Email and Download');
+  }
+}
+</script>
+</body></html>
