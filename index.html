@@ -1,190 +1,994 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>North Field East Project Onshore</title>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial,sans-serif}
-body{background:#cfd8e3;color:#0f172a}
-.app{max-width:480px;margin:auto;min-height:100vh;background:#e8eef4}
-.screen{display:none;padding-bottom:70px}
-.screen.on{display:block}
-header{background:#07264d;color:#fff;padding:20px 18px 52px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-h1{font-size:25px}header p{font-size:13px;color:#cbd5e1}
-header button{background:#ffffff22;color:#fff;border:0;border-radius:10px;padding:9px 12px;font-weight:700}
-.card{background:#fff;border-radius:22px;margin:-34px 16px 16px;padding:16px;box-shadow:0 8px 20px #07264d1f}
-.profile{display:flex;gap:14px;align-items:center;width:calc(100% - 32px);border:0;text-align:start;color:inherit}
-.avatar{width:64px;height:64px;border-radius:50%;background:#07264d;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800;flex:none}
-.profile b{display:block;font-size:19px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 16px}
-.tile{background:#fff;border:0;border-radius:22px;padding:20px 8px;min-height:138px;text-align:center;text-decoration:none;color:#0b223d;font-size:16px;font-weight:800;box-shadow:0 6px 16px #07264d14;cursor:pointer}
-.tile i{display:block;font-style:normal;font-size:46px;margin-bottom:10px}
-label{display:block;font-size:12px;font-weight:700;margin-top:10px}
-input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}
-.main{width:100%;background:#0d8270;color:#fff;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:800;margin-top:14px;cursor:pointer}
-.red{background:#b91c1c}
-#details div{padding:8px 0;border-bottom:1px solid #e2e8f0}
-.note,#error{font-size:13px;margin-top:10px;color:#64748b}#error{color:#b91c1c}
-.ticker{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#061f3f;color:#fff;padding:13px;overflow:hidden;white-space:nowrap;border-top:2px solid #17b897}
-.ticker span{display:inline-block;animation:move 20s linear infinite}
-@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-@media(prefers-reduced-motion:reduce){.ticker span{animation:none}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QatarEnergy - North Field East Project Onshore</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Inter', 'Cairo', sans-serif;
+      background-color: #eef2f6;
+      margin: 0;
+      padding: 0;
+    }
+    .qe-dark-blue { background-color: #072244; }
+    .qe-teal { color: #009c8a; }
+    .qe-bg-teal { background-color: #009c8a; }
+    .app-card {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 4px 14px rgba(7, 34, 68, 0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .app-card:active {
+      transform: scale(0.96);
+    }
+    /* Running Ticker Animation */
+    .ticker-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      width: 100%;
+    }
+    .ticker-move {
+      display: inline-block;
+      padding-left: 100%;
+      animation: ticker 28s linear infinite;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+    .hidden-view { display: none !important; }
+    /* Barcode simulation */
+    .barcode {
+      height: 36px;
+      background: repeating-linear-gradient(
+        to right,
+        #111 0px, #111 2px,
+        #fff 2px, #fff 4px,
+        #111 4px, #111 5px,
+        #fff 5px, #fff 8px,
+        #111 8px, #111 11px,
+        #fff 11px, #fff 13px
+      );
+    }
+    /* Signature font */
+    .sig-font {
+      font-family: 'Brush Script MT', 'Segoe Script', cursive;
+    }
+  </style>
 </head>
-<body>
+<body class="flex justify-center min-h-screen bg-slate-200">
+
+  <!-- Mobile App Container -->
+  <div class="w-full max-w-[440px] min-h-screen bg-[#f0f4f8] relative shadow-2xl flex flex-col overflow-hidden pb-14">
+
+    <!-- ==================== HEADER (Shown after Login) ==================== -->
+    <header id="appHeader" class="qe-dark-blue text-white px-4 py-4 flex items-center justify-between hidden-view">
+      <div class="flex items-center gap-3">
+        <!-- Custom Drop Logo SVG -->
+        <div class="w-10 h-10 flex items-center justify-center">
+          <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none">
+            <path d="M32 6C32 6 12 28 12 42C12 53.0457 20.9543 60 32 60C43.0457 60 52 53.0457 52 42C52 28 32 6 32 6Z" fill="#009c8a"/>
+            <path d="M32 14C32 14 18 30 18 41C18 48.732 24.268 54 32 54" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold leading-tight tracking-tight" id="hdrCompany">QatarEnergy</h1>
+          <p class="text-[11px] text-slate-300" id="hdrProject">North Field East Project Onshore</p>
+        </div>
+      </div>
+      <!-- Settings Gear Button -->
+      <button onclick="openSettings()" class="w-10 h-10 rounded-full hover:bg-white/10 flex items-center justify-center transition">
+        <i class="fa-solid fa-gear text-xl"></i>
+      </button>
+    </header>
+
+    <!-- ==================== 1. AUTH / LOGIN & REGISTER VIEW ==================== -->
+    <main id="authView" class="flex-1 flex flex-col justify-center p-5 qe-dark-blue text-white">
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 mx-auto mb-3 bg-white/10 rounded-2xl flex items-center justify-center">
+          <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none">
+            <path d="M32 6C32 6 12 28 12 42C12 53.0457 20.9543 60 32 60C43.0457 60 52 53.0457 52 42C52 28 32 6 32 6Z" fill="#009c8a"/>
+          </svg>
+        </div>
+        <h1 class="text-2xl font-bold">QatarEnergy</h1>
+        <p class="text-xs text-slate-300">North Field East Project Onshore</p>
+      </div>
+
+      <div class="bg-white text-slate-800 rounded-2xl p-5 shadow-xl">
+        <!-- Toggle Login / Register -->
+        <div class="flex border-b border-slate-200 mb-4">
+          <button id="tabLogin" onclick="switchAuthTab('login')" class="flex-1 py-2 font-semibold text-sm border-b-2 border-[#009c8a] text-[#009c8a]">Login</button>
+          <button id="tabRegister" onclick="switchAuthTab('register')" class="flex-1 py-2 font-semibold text-sm text-slate-400">New Account</button>
+        </div>
+
+        <p id="authError" class="text-xs text-red-600 bg-red-50 p-2 rounded-lg mb-3 hidden-view"></p>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3">
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Email</label>
+            <input type="email" id="loginEmail" required placeholder="employee@qatarenergy.qa" class="w-full mt-1 px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#009c8a]" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Password</label>
+            <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full mt-1 px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#009c8a]" />
+          </div>
+          <button type="submit" id="btnLogin" class="w-full qe-bg-teal text-white font-bold py-2.5 rounded-xl mt-2 hover:opacity-95 transition">
+            Login with Firebase
+          </button>
+        </form>
+
+        <!-- REGISTER FORM (50 Professions, 50 Designations, Blood, Expiry) -->
+        <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-2.5 hidden-view max-h-[60vh] overflow-y-auto pr-1">
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Full Name</label>
+            <input type="text" id="regName" required placeholder="SOHEL AHMED" class="w-full mt-0.5 px-3 py-1.5 border rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Company ID</label>
+            <input type="text" id="regCompId" required placeholder="NFE-2026-0418" class="w-full mt-0.5 px-3 py-1.5 border rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Profession / Trade (50 Gas Field Options)</label>
+            <select id="regProfession" required class="w-full mt-0.5 px-3 py-1.5 border rounded-lg text-sm bg-white"></select>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Designation (50 Gas Field Options)</label>
+            <select id="regDesignation" required class="w-full mt-0.5 px-3 py-1.5 border rounded-lg text-sm bg-white"></select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-xs font-semibold text-slate-600">Blood Group</label>
+              <select id="regBlood" required class="w-full mt-0.5 px-2 py-1.5 border rounded-lg text-sm bg-white">
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-600">ID Expiry Date</label>
+              <input type="date" id="regExpiry" required value="2028-05-12" class="w-full mt-0.5 px-2 py-1.5 border rounded-lg text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Emergency Contact</label>
+            <input type="text" id="regEmergency" placeholder="+974 5500 0000" class="w-full mt-0.5 px-3 py-1.5 border rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Email</label>
+            <input type="email" id="regEmail" required placeholder="name@example.com" class="w-full mt-0.5 px-3 py-1.5 border rounded-lg text-sm" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Password (min 6 chars)</label>
+            <input type="password" id="regPassword" required minlength="6" placeholder="••••••••" class="w-full mt-0.5 px-3 py-1.5 border rounded-lg text-sm" />
+          </div>
+          <button type="submit" id="btnRegister" class="w-full qe-bg-teal text-white font-bold py-2.5 rounded-xl mt-2 hover:opacity-95 transition">
+            Create ID & Login
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <!-- ==================== 2. HOME DASHBOARD VIEW ==================== -->
+    <main id="dashboardView" class="flex-1 p-4 space-y-4 hidden-view overflow-y-auto">
+      <!-- Employee Profile Summary Card (Click to open Digital ID) -->
+      <div onclick="openView('idCardView')" class="bg-white rounded-2xl p-4 shadow-md flex items-center justify-between cursor-pointer hover:shadow-lg transition">
+        <div class="flex items-center gap-3.5">
+          <div class="relative w-14 h-14 rounded-full bg-slate-200 flex items-center justify-center text-[#072244] overflow-hidden border-2 border-[#009c8a]">
+            <i class="fa-solid fa-user text-3xl mt-2"></i>
+            <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white absolute bottom-0 right-0"></span>
+          </div>
+          <div>
+            <h2 class="font-bold text-slate-900 text-base leading-tight" id="dashName">Employee Name</h2>
+            <p class="text-xs font-semibold text-slate-600 mt-0.5">ID: <span id="dashId">NFE-2026-0418</span></p>
+            <p class="text-xs text-slate-500" id="dashDept">Onshore Operations</p>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold flex items-center gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Online
+        </span>
+      </div>
+
+      <!-- 8 App Grid -->
+      <div class="grid grid-cols-2 gap-3.5">
+        <!-- App 1 -->
+        <button onclick="openApp(1)" class="app-card p-5 flex flex-col items-center justify-center text-center">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-[#009c8a] flex items-center justify-center text-3xl mb-2.5">
+            <i class="fa-solid fa-calendar-check"></i>
+          </div>
+          <span class="font-bold text-slate-800 text-sm" data-i18n="app1">Daily Attended</span>
+        </button>
+
+        <!-- App 2 -->
+        <button onclick="openApp(2)" class="app-card p-5 flex flex-col items-center justify-center text-center">
+          <div class="w-14 h-14 rounded-2xl bg-sky-50 text-[#072244] flex items-center justify-center text-3xl mb-2.5">
+            <i class="fa-solid fa-clipboard-check"></i>
+          </div>
+          <span class="font-bold text-slate-800 text-sm" data-i18n="app2">TBT Report</span>
+        </button>
+
+        <!-- App 3 -->
+        <button onclick="openApp(3)" class="app-card p-5 flex flex-col items-center justify-center text-center">
+          <div class="w-14 h-14 rounded-2xl bg-teal-50 text-[#009c8a] flex items-center justify-center text-3xl mb-2.5">
+            <i class="fa-solid fa-life-ring"></i>
+          </div>
+          <span class="font-bold text-slate-800 text-sm" data-i18n="app3">Life Save Roll</span>
+        </button>
+
+        <!-- App 4 -->
+        <button onclick="openApp(4)" class="app-card p-5 flex flex-col items-center justify-center text-center relative">
+          <span class="absolute top-2.5 right-2.5 bg-red-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded">LIVE</span>
+          <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-3xl mb-2.5">
+            <i class="fa-solid fa-bullhorn"></i>
+          </div>
+          <span class="font-bold text-slate-800 text-sm" data-i18n="app4">Live News Alert</span>
+        </button>
+
+        <!-- App 5 -->
+        <button onclick="openApp(5)" class="app-card p-5 flex flex-col items-center justify-center text-center">
+          <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-3xl mb-2.5">
+            <i class="fa-solid fa-lightbulb"></i>
+          </div>
+          <span class="font-bold text-slate-800 text-sm" data-i18n="app5">Light SLD</span>
+        </button>
+
+        <!-- App 6 -->
+        <button onclick="openApp(6)" class="app-card p-5 flex flex-col items-center justify-center text-center">
+          <div class="w-14 h-14 rounded-2xl bg-cyan-50 text-[#009c8a] flex items-center justify-center text-3xl mb-2.5">
+            <i class="fa-solid fa-gears"></i>
+          </div>
+          <span class="font-bold text-slate-800 text-sm" data-i18n="app6">Motor ID</span>
+        </button>
+
+        <!-- App 7 -->
+        <button onclick="openApp(7)" class="app-card p-5 flex flex-col items-center justify-center text-center">
+          <div class="w-14 h-14 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center text-3xl mb-2.5">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+          <span class="font-bold text-slate-800 text-sm" data-i18n="app7">JSA Article</span>
+        </button>
+
+        <!-- App 8 -->
+        <button onclick="openApp(8)" class="app-card p-5 flex flex-col items-center justify-center text-center">
+          <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-[#072244] flex items-center justify-center text-3xl mb-2.5">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <span class="font-bold text-slate-800 text-sm" data-i18n="app8">Help Line</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- ==================== 3. DIGITAL EMPLOYEE ID CARD VIEW ==================== -->
+    <main id="idCardView" class="flex-1 qe-dark-blue p-4 hidden-view overflow-y-auto">
+      <button onclick="openView('dashboardView')" class="text-white mb-3 flex items-center gap-2 text-sm font-semibold">
+        <i class="fa-solid fa-arrow-left"></i> <span data-i18n="back">Back to Dashboard</span>
+      </button>
+
+      <div class="bg-white rounded-3xl p-5 shadow-2xl border-t-8 border-[#009c8a] relative overflow-hidden">
+        <!-- Card Top -->
+        <div class="flex justify-between items-center border-b pb-3 mb-4">
+          <span class="font-extrabold text-[#072244] tracking-wider text-sm">EMPLOYEE ID CARD</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">● Active</span>
+        </div>
+
+        <!-- Middle Info -->
+        <div class="flex gap-4">
+          <!-- Left Photo & QR -->
+          <div class="w-28 flex flex-col items-center gap-2">
+            <div class="w-24 h-28 rounded-xl bg-slate-200 border-2 border-[#009c8a] flex items-center justify-center overflow-hidden">
+              <i class="fa-solid fa-user-helmet-safety text-5xl text-[#072244]"></i>
+            </div>
+            <!-- QR Code (generated dynamically) -->
+            <img id="cardQR" src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=NFE-2026-0418" alt="QR" class="w-20 h-20 border p-0.5 rounded" />
+            <div class="barcode w-20"></div>
+          </div>
+
+          <!-- Right Details -->
+          <div class="flex-1 text-slate-800 space-y-1.5">
+            <h2 class="text-lg font-extrabold leading-tight uppercase" id="cardName">SOHEL AHMED</h2>
+            <p class="text-xs font-bold text-slate-700">ID: <span id="cardId">NFE-2026-0418</span></p>
+            <div>
+              <p class="text-[10px] text-slate-400">Designation</p>
+              <p class="text-xs font-semibold leading-tight" id="cardDesignation">Onshore Operations Technician</p>
+            </div>
+            <div>
+              <p class="text-[10px] text-slate-400">Department / Trade</p>
+              <p class="text-xs font-semibold leading-tight" id="cardProfession">Operations & Maintenance</p>
+            </div>
+            <div>
+              <p class="text-[10px] text-slate-400">Blood Group</p>
+              <p class="text-xs font-bold text-red-600" id="cardBlood">O+</p>
+            </div>
+            <div class="grid grid-cols-2 gap-1 pt-1">
+              <div>
+                <p class="text-[10px] text-slate-400">Join Date</p>
+                <p class="text-[11px] font-bold" id="cardJoin">12/05/2024</p>
+              </div>
+              <div>
+                <p class="text-[10px] text-slate-400">Expiry Date</p>
+                <p class="text-[11px] font-bold" id="cardExpiry">12/05/2028</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Signature & Emergency -->
+        <div class="flex justify-between items-end mt-5 pt-3 border-t border-slate-100">
+          <div class="text-center">
+            <p class="sig-font text-2xl text-[#072244] leading-none">Digital Signature</p>
+            <p class="text-[10px] text-slate-400 mt-1 border-t pt-0.5">Authorized Sign</p>
+          </div>
+          <div class="text-right">
+            <p class="text-[10px] text-slate-500">Emergency Contact</p>
+            <p class="text-xs font-bold text-slate-800" id="cardEmergency">+974 5500 0000</p>
+          </div>
+        </div>
+
+        <!-- Share & Download Buttons -->
+        <div class="mt-5 flex bg-[#009c8a] text-white rounded-full overflow-hidden shadow">
+          <button onclick="alert('ID Card Link Copied!')" class="flex-1 py-2.5 text-xs font-bold hover:bg-black/10 transition">SHARE ID</button>
+          <div class="w-[1px] bg-white/30 my-2"></div>
+          <button onclick="window.print()" class="flex-1 py-2.5 text-xs font-bold hover:bg-black/10 transition">DOWNLOAD</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- ==================== 4. EIGHT SEPARATE APP CONTAINERS ==================== -->
+    <main id="subAppView" class="flex-1 p-4 hidden-view overflow-y-auto">
+      <button onclick="openView('dashboardView')" class="mb-3 flex items-center gap-2 text-sm font-bold text-[#072244]">
+        <i class="fa-solid fa-arrow-left"></i> <span data-i18n="back">Back</span>
+      </button>
+
+    
+      <section id="appSlot1" class="app-slot hidden-view bg-white p-4 rounded-2xl shadow">
+        <h2 class="text-lg font-bold text-[#072244] mb-2">1. Daily Attended</h2>
+        <p class="text-xs text-slate-500"><strong></strong></p>
+
+  <style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0,user-scalable=yes">
+<title>Day Work Sheet - 30 Forms</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{background:#e9e9e9;padding:15px}
+.app{max-width:900px;margin:0 auto}
+.topbar{background:#0a7a3a;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;gap:8px;flex-wrap:wrap;margin:-8mm -8mm 6mm -8mm}.topbar b{font-size:16px}.topbar span{font-size:13px;font-weight:700}
+.page{background:#fff;width:210mm;min-height:297mm;margin:0 auto;padding:8mm 8mm 6mm;box-shadow:0 0 12px rgba(0,0,0,.2)}
+.header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #000;padding-bottom:6px}
+.logo{font-weight:900;font-style:italic;font-size:30px;color:#0a2a8a;line-height:.9}
+.logo span{font-style:normal;font-size:12px;letter-spacing:1px;color:#0a2a8a}
+.right{font-size:11px;text-align:right;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+td,th{border:1px solid #000;padding:5px 4px;font-size:11px;vertical-align:middle}
+th{background:#f2f2f2;text-align:center}
+.center{text-align:center;font-weight:800}
+input{border:none;outline:none;width:100%;font-size:11px;background:transparent}
+input:focus{background:#fff8c5}
+.note{font-size:10px;line-height:1.5;margin-top:6px;border:1px solid #000;padding:6px}
+.approval{display:flex}.approval>div{flex:1;border:1px solid #000;padding:6px;font-size:11px;line-height:1.7}.approval>div+div{border-left:none}
+.foot{font-size:9px;line-height:1.4;margin-top:6px;text-align:justify}
+.actions{display:flex;gap:10px;justify-content:center;padding:14px;background:#fff;border-radius:0 0 12px 12px;max-width:210mm;margin:0 auto;flex-wrap:wrap}
+.actions button{flex:1;min-width:140px;padding:12px;border-radius:10px;border:1px solid #0a7a3a;font-weight:800;cursor:pointer}
+.save{background:#0a7a3a;color:#fff}.new{background:#eaffef;color:#0a7a3a}.hist{background:#f2f2f2;color:#333}
+.history{max-width:210mm;margin:10px auto;background:#fff;padding:12px;border-radius:12px}
+.history h3{font-size:14px;margin-bottom:8px}
+.hrow{padding:8px;border:1px solid #ddd;border-radius:8px;margin-bottom:6px;font-size:12px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow button{padding:6px 10px;border-radius:8px;border:1px solid #0a7a3a;background:#eaffef;font-weight:700;cursor:pointer}
+.hrow button.del{background:#ffecec;border-color:#c00;color:#c00}
+.sigImg{max-width:90px;max-height:28px;display:block}
+.signBtn{width:100%;padding:6px;border:1px dashed #0a7a3a;background:#eaffef;border-radius:6px;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;z-index:99;padding:12px}
+.modal.open{display:flex}.pad{background:#fff;width:min(92vw,560px);border-radius:16px;padding:18px}
+#sigCanvas{width:100%;height:220px;border:1px solid #ccc;border-radius:10px;background:#fff;touch-action:none;cursor:crosshair}
+.padRow{display:flex;gap:10px;margin-top:12px}.padRow button{flex:1;padding:12px;border-radius:10px;font-weight:800;cursor:pointer}
+.cancel{background:#fff;border:1px solid #ccc}.confirm{background:#0a7a3a;color:#fff;border:1px solid #0a7a3a}
+.viewModal .pad{width:min(96vw,860px);max-height:92vh;overflow:auto}
+.viewModal .page{width:100%;min-height:auto;box-shadow:none;padding:12px}
+.viewModal input{pointer-events:none}
+@media print{body{background:#fff;padding:0}.app,.topbar,.actions,.history,.modal{display:none!important}.page{box-shadow:none;width:100%;margin:0;transform:none!important}}
+.zoomWrap{overflow:auto;touch-action:pan-x pan-y;max-width:100%}.page{transform-origin:0 0;will-change:transform}
+.zoomBtns{position:fixed;right:12px;bottom:12px;display:flex;flex-direction:column;gap:8px;z-index:999}.zoomBtns button{width:52px;height:52px;border-radius:50%;border:2px solid #0a7a3a;background:#fff;color:#0a7a3a;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)}@media print{.zoomBtns{display:none!important}}#f_date,#f_d1,#f_d2,#f_d3{border:1px solid #999!important;padding:4px;border-radius:4px;background:#fff!important;min-height:22px}
+/* Share Modal Style */
+.shareGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.shareGrid button{padding:12px;border-radius:10px;border:1px solid #ddd;font-weight:700;cursor:pointer;font-size:13px;color:#fff}
+.s-wa{background:#25D366}.s-mail{background:#EA4335}.s-fb{background:#1877F2}.s-msg{background:#00B2FF}.s-pdf{background:#d93025}.s-doc{background:#2b579a}.s-dl{background:#0a7a3a}.s-nat{background:#333}
+</style></head><body>
 <div class="app">
-
-<section id="login" class="screen">
-  <header><div><h1>Leader Login</h1><p>North Field East Project Onshore</p></div></header>
-  <form id="form" class="card">
-    <label for="staffId">ID Number</label><input id="staffId" required>
-    <label for="name">Full Name</label><input id="name" required>
-    <label for="company">Company</label><input id="company" required>
-    <label for="phone">Phone</label><input id="phone" type="tel" required>
-    <label for="bloodGroup">Blood Group</label>
-    <select id="bloodGroup"><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select>
-    <label for="designation">Designation</label><input id="designation" required>
-    <label for="department">Department</label><input id="department" required>
-    <label for="expiryDate">ID Expiry Date</label><input id="expiryDate" type="date" required>
-    <label for="email">Email</label><input id="email" type="email" required>
-    <label for="password">Password</label><input id="password" type="password" minlength="6" required>
-    <p id="error" role="alert"></p>
-    <button class="main" id="submit">Log In</button>
-  </form>
-</section>
-
-<section id="dashboard" class="screen">
-  <header><div><h1>QatarEnergy</h1><p>North Field East Project Onshore</p></div><button id="lang">العربية</button></header>
-  <button class="card profile" onclick="show('idcard')">
-    <span class="avatar" id="avatar"></span>
-    <span><b id="dashName"></b><span id="dashId"></span><br><small id="dashDept"></small></span>
-  </button>
-  <div class="grid">
-    <a class="tile" href="attendance.html"><i>🗓️</i><span data-ar="الحضور اليومي">Daily Attendance</span></a>
-    <a class="tile" href="tbt.html"><i>📋</i><span data-ar="تقرير TBT">TBT Report</span></a>
-    <a class="tile" href="life-save-rule.html"><i>🛟</i><span data-ar="قواعد إنقاذ الحياة">Life Saving Rules</span></a>
-    <button class="tile" onclick="show('news')"><i>📰</i><span data-ar="الأخبار">Live News Alert</span></button>
-    <a class="tile" href="sld-power.html"><i>💡</i><span data-ar="مخطط الإنارة">Light SLD</span></a>
-    <a class="tile" href="motor-id.html"><i>⚙️</i><span data-ar="معرف المحرك">Motor ID</span></a>
-    <a class="tile" href="jsa.html"><i>⚠️</i><span data-ar="تحليل السلامة JSA">JSA Article</span></a>
-    <a class="tile" href="helpline.html"><i>🎧</i><span data-ar="خط المساعدة">Help Line</span></a>
-  </div>
-</section>
-
-<section id="news" class="screen">
-  <header><h1>Live News</h1><button onclick="show('dashboard')">← Back</button></header>
-  <div class="card" id="newsText"></div>
-</section>
-
-<section id="idcard" class="screen">
-  <header><h1>Digital ID Card</h1><button onclick="show('dashboard')">← Back</button></header>
-  <div class="card">
-    <div id="details"></div>
-    <p class="note">App profile only. This is not an official gate pass.</p>
-    <button class="main red" onclick="logout()">Log Out</button>
-  </div>
-</section>
-
-<div class="ticker" id="ticker"><span id="tickerText"></span></div>
+<div class="zoomWrap" id="zoomWrap"><div class="page" id="page">
+<div class="topbar"><b>Day Work Sheet</b><span id="counter">Saved: 0 / 30</span></div>
+<div class="header"><div class="logo"><span contenteditable="true" id="f_logo">CTJV</span><span><br>ReachOut</span></div>
+<div class="right"><b>Attachment-27 (1/2)</b><br><span contenteditable="true" id="f_sup">SUP... UMAIR AHMED MOHAMMED</span></div></div>
+<table>
+<tr><td style="width:65%"><b>Project Name:</b> <span contenteditable="true" id="f_proj">NORTH FIELD EAST ONSHORE PROJECT EPC-1 PACKAGE</span></td><td rowspan="2"><b>DATE OF EXECUTION:</b> <input type="text" id="f_date" placeholder="DD/MM/YYYY" inputmode="numeric"></td></tr>
+<tr><td><b>Subcontract NO:</b> <span contenteditable="true" id="f_subno">NFE-0SA-302</span></td></tr>
+<tr><td><b>Subcontract Title:</b> <span contenteditable="true" id="f_title">supply of construction services to the NFE EPC-1 JOBSITE</span></td><td><b>AREA</b> <input id="f_area" value="ELECTRICAL"></td></tr>
+<tr><td colspan="2"><b>Subcontractor Name:</b> <span contenteditable="true" id="f_subname">DANWAY QATAR</span></td></tr>
+<tr><td colspan="2"><b>DESCRIPTION OF WORK:</b> <span contenteditable="true" id="f_desc">SUPPLY OF SKILLED WORKERS (E&amp;I)</span></td></tr>
+</table>
+<div class="center" style="margin-top:8px">DAY WORK SHEET (CONSTRUCTION)</div>
+<table><tr><td><b>INSTRUCTION REFERENCE (Change Order / Letter No):</b> <input id="f_instr" placeholder="........................"></td></tr></table>
+<div class="center">A - LABOR</div>
+<table id="laborTable"><tr><th style="width:28px">No.</th><th>Name</th><th>Trade</th><th>ID Card Number</th><th colspan="2">Hours Worked</th><th>Signature</th><th>Remarks</th></tr><tr><th></th><th></th><th></th><th></th><th>regular</th><th>OT</th><th></th><th></th></tr></table>
+<table><tr><td style="text-align:right"><b>TOTAL</b></td><td style="width:80px"><input id="f_totR"></td><td style="width:80px"><input id="f_totOT"></td><td></td><td></td></tr></table>
+<div class="note"><b>B - Site Concern</b><br><b>Note:</b> <span contenteditable="true" id="f_note">@ PUNCH CLOSING ACTIVITY @ WELDING OUTLET -PJB, OP-SOCKET, MJB, LIGHTING CENOPY INSTALLATION @ EARTHING &amp; BONDING, TAG INSTALLATION, TOUCH-UP PAINT, GERNAL HOUSE KEEPING @ SILICON SEALEANT TO BE APPLIED ON GLAND BOX</span></div>
+<div class="approval">
+<div><b>Submitted by:</b> <span contenteditable="true" id="f_subby">...ARRON</span><br>(Instrumentation Engineer)<br>Date: <input type="text" id="f_d1" placeholder="DD/MM/YYYY" inputmode="numeric"><br>For Subcontractor</div>
+<div><b>Technical Approval</b><br><b>Approved by:</b> <span contenteditable="true" id="f_ap1">Abdu samad</span><br>(Area supervisor / construction manager)<br>Date: <input type="text" id="f_d2" placeholder="DD/MM/YYYY" inputmode="numeric"><br>For Tekfen</div>
+<div><b>Technical Approval</b><br><b>Approved by:</b> <span contenteditable="true" id="f_ap2">...BUU...</span><br>(Area Supervisor / Construction Manager)<br>Date: <input type="text" id="f_d3" placeholder="DD/MM/YYYY" inputmode="numeric"><br>For Contractor</div>
 </div>
+<div class="foot">NOTE: Signature by Contractor personnel for Technical Approval shall not constitute formal approval that the work is an addition to the Subcontract nor affects the Contract Price, and shall not be taken as Contractor's approval of the applicable rates and/or amount. The signature for Technical Approval by Contractor is solely confirmation that the work has been carried out and that the man hours, Construction Equipment and materials are correct, and shall not be taken as Contractor's approval of the applicable rates and/or amount.</div>
+</div>
+</div><div class="actions">
+<button class="save" onclick="saveLock()">Save to Lock (Up to 30)</button>
+<button class="new" style="background:#1877F2;color:#fff;border-color:#1877F2" onclick="openShareMenu()">Share / Export</button><button class="new" onclick="newFile()">+ New File</button>
+<button class="hist" onclick="toggleHistory()">History / View (30)</button>
+</div>
+<div class="history" id="historyBox"><h3>History - Saved Forms (Saved files cannot be edited, View only)</h3><div id="historyList"></div><p style="font-size:12px;color:#666">Saved files cannot be edited. Signatures can be seen in View. Press New File to create a new file.</p></div>
+</div>
+<div class="modal" id="sigModal"><div class="pad"><h2>Signature</h2><p style="margin:8px 0">Draw your signature below:</p><canvas id="sigCanvas" width="500" height="220"></canvas><div class="padRow"><button class="cancel" onclick="closeSig()">Cancel</button><button class="cancel" onclick="clearCanvas()">Clear</button><button class="confirm" onclick="confirmSig()">Confirm</button></div></div></div>
+<div class="modal viewModal" id="viewModal"><div class="pad"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="viewTitle">Saved Form</h2><button class="cancel" onclick="closeView()" style="padding:8px 14px">Close</button></div><p style="font-size:12px;color:#c00;font-weight:700;margin:6px 0">LOCKED - No one can edit | Signatures can be seen</p><div id="viewContent"></div></div></div>
+
+<!-- Share Menu Modal -->
+<div class="modal" id="shareModal"><div class="pad"><h2>Share / Export Options</h2><p style="font-size:12px;color:#555;margin-top:4px">আপনি কী করতে চান তা নির্বাচন করুন:</p>
+<div class="shareGrid">
+  <button class="s-wa" onclick="shareWhatsApp();closeShareMenu()">WhatsApp</button>
+  <button class="s-mail" onclick="shareEmail();closeShareMenu()">Email / Gmail</button>
+  <button class="s-fb" onclick="shareFacebook();closeShareMenu()">Facebook</button>
+  <button class="s-msg" onclick="shareMessenger();closeShareMenu()">Messenger</button>
+  <button class="s-pdf" onclick="exportPDF();closeShareMenu()">Convert to PDF</button>
+  <button class="s-doc" onclick="downloadWord();closeShareMenu()">Download Word</button>
+  <button class="s-dl" onclick="downloadHTML();closeShareMenu()">Download Sheet</button>
+  <button class="s-nat" onclick="nativeShare();closeShareMenu()">More Share...</button>
+</div>
+<div class="padRow"><button class="cancel" onclick="closeShareMenu()">Close</button></div></div></div>
 
 <script>
-const $ = id => document.getElementById(id);
-// খবর বদলাতে এই লাইনটা এডিট করুন
-const NEWS = "Work safely • Attend the daily safety briefing";
-const ADMIN = "admin@qatar-lng.app";
-const fields = ["staffId","name","company","phone","bloodGroup","designation","department","expiryDate","email"];
-const labels = ["ID Number","Name","Company","Phone","Blood Group","Designation","Department","Expiry Date","Email"];
-$("tickerText").textContent = $("newsText").textContent = NEWS;
-
-let auth = null, db = null;
-try {
-  firebase.initializeApp({
-    apiKey: "AIzaSyCs3ya46OYMsum9xQ_81_JjczcS9I49X4c",
-    authDomain: "qatar-lng-live.firebaseapp.com",
-    databaseURL: "https://qatar-lng-live-default-rtdb.asia-southeast1.firebasedatabase.app",
-    projectId: "qatar-lng-live",
-    storageBucket: "qatar-lng-live.firebasestorage.app",
-    messagingSenderId: "348730437619",
-    appId: "1:348730437619:web:4b7335af20d45dd57fec86",
-    measurementId: "G-X9TR2WNQEK"
-  });
-  auth = firebase.auth();
-  db = firebase.firestore();
-} catch (e) { console.error(e); }
-
-function show(id) {
-  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id));
-  $("ticker").style.display = id === "login" ? "none" : "block";
-  window.scrollTo(0, 0);
-}
-function load(key) {
-  try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; }
-}
-function fill(user) {
-  $("dashName").textContent = user.name;
-  $("dashId").textContent = "ID: " + user.staffId;
-  $("dashDept").textContent = user.department;
-  $("avatar").textContent = (user.name || "").split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
-  $("details").textContent = "";
-  fields.forEach((f, i) => {
-    const row = document.createElement("div");
-    row.textContent = labels[i] + ": " + (user[f] || "-");
-    $("details").appendChild(row);
-  });
-}
-
-$("form").addEventListener("submit", async e => {
-  e.preventDefault();
-  $("error").textContent = "";
-  $("submit").disabled = true;
-  const user = {};
-  fields.forEach(f => user[f] = $(f).value.trim());
-  const pass = $("password").value;
-  try {
-    if (!auth) throw { code: "no-connection" };
-    let cred;
-    try { cred = await auth.signInWithEmailAndPassword(user.email, pass); }
-    catch (err) {
-      if (user.email.toLowerCase() === ADMIN) throw err;
-      try { cred = await auth.createUserWithEmailAndPassword(user.email, pass); }
-      catch (err2) { throw err2.code === "auth/email-already-in-use" ? err : err2; }
-    }
-    db.collection("users").doc(cred.user.uid).set(user, { merge: true }).catch(console.error);
-    try {
-      localStorage.setItem("qe_user", JSON.stringify(user));
-    } catch (x) {}
-    $("password").value = "";
-    fill(user);
-    show("dashboard");
-  } catch (err) {
-    $("error").textContent = "Login failed. Check your email, password and internet. (" + err.code + ")";
+const KEY='ctjv_daywork_30_v1';
+const names=[["MOHAMMAD UMAIR AHMED","ELE-SUPERVISOR","93489"],["MD SOHEL SHORAF HOSSAIN","ELECTRICIAN","93485"],["WASIM RANA","ELECTRICIAN","106711"],["MD MOSHIN MIAH","FITTER","83460"],["SYFUL ISLAM","FITTER","81832"],["INTAZAR AHMED","ELECTRICAL","79370"],["MANZUR ALAM MAZI SAMED","ELECTRICIAN","95529"],["SHAMIM HOSSAIN AZAHER","FITTER","94511"],["REYAZAT ANSARI SHAUKAT ANSARI","ELECTRICIAN","80549"],["RASHID JAVED MUHAMMAD","ELECTRICIAN","83457"]];
+const t=document.getElementById('laborTable');
+function buildRows(data){
+  t.querySelectorAll('tr.lrow').forEach(e=>e.remove());
+  for(let i=0;i<23;i++){
+    const d=(data&&data.rows&&data.rows[i])||{};
+    const base=names[i]||["","",""];
+    const tr=document.createElement('tr'); tr.className='lrow';
+    tr.innerHTML=`<td class="center">${i+1}</td>
+    <td contenteditable="true" class="c-name">${d.name||base[0]}</td>
+    <td contenteditable="true" class="c-trade">${d.trade||base[1]}</td>
+    <td contenteditable="true" class="c-id">${d.id||base[2]}</td>
+    <td><input class="c-reg" value="${d.reg||''}"></td><td><input class="c-ot" value="${d.ot||''}"></td>
+    <td class="c-sigcell">${d.sig?`<img class="sigImg" src="${d.sig}"><button class="signBtn" onclick="openSig(this)">Re-Sign</button>`:`<button class="signBtn" onclick="openSig(this)">Sign</button>`}</td>
+    <td contenteditable="true" class="c-rem">${d.rem||''}</td>`;
+    t.appendChild(tr);
   }
-  $("submit").disabled = false;
-});
-
-function logout() {
-  if (auth) auth.signOut();
-  try { localStorage.removeItem("qe_user"); } catch (e) {}
-  $("form").reset();
-  show("login");
 }
+buildRows(null);
+function getData(){
+  const rows=[...document.querySelectorAll('tr.lrow')].map(tr=>({name:tr.querySelector('.c-name').innerText.trim(),trade:tr.querySelector('.c-trade').innerText.trim(),id:tr.querySelector('.c-id').innerText.trim(),reg:tr.querySelector('.c-reg').value,ot:tr.querySelector('.c-ot').value,rem:tr.querySelector('.c-rem').innerText.trim(),sig:tr.querySelector('.sigImg')?tr.querySelector('.sigImg').src:''}));
+  const val=id=>document.getElementById(id).value||'';
+  const txt=id=>document.getElementById(id).innerText.trim();
+  return {logo:txt('f_logo'),sup:txt('f_sup'),proj:txt('f_proj'),subno:txt('f_subno'),title:txt('f_title'),area:val('f_area'),subname:txt('f_subname'),desc:txt('f_desc'),date:val('f_date'),instr:val('f_instr'),totR:val('f_totR'),totOT:val('f_totOT'),note:txt('f_note'),subby:txt('f_subby'),ap1:txt('f_ap1'),ap2:txt('f_ap2'),d1:val('f_d1'),d2:val('f_d2'),d3:val('f_d3'),rows,savedAt:new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})};
+}
+var _memForms=null;
+function getAll(){try{var v=JSON.parse(localStorage.getItem(KEY)); if(v && v.length) return v; if(_memForms) return _memForms; return v||[]}catch(e){ return _memForms||[] }}
+function setAll(a){ _memForms=a; try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){} renderHistory(); }
+function saveLock(){
+  try{
+    const all=getAll();
+    if(all.length>=30){alert('30 forms are full! Delete one and save again.');return}
+    const d=getData(); all.push(d); setAll(all);
+    alert('Saved & Locked! '+(all.length)+' / 30 - This file cannot be edited. Signatures can be seen in View.');
+    newFile();
+  }catch(e){ alert('Save error: '+e.message); }
+}
+function newFile(){ buildRows(null); ['f_date','f_instr','f_totR','f_totOT','f_d1','f_d2','f_d3'].forEach(id=>document.getElementById(id).value=''); document.getElementById('f_note').innerText='@ PUNCH CLOSING ACTIVITY @ WELDING OUTLET -PJB, OP-SOCKET, MJB, LIGHTING CENOPY INSTALLATION @ EARTHING & BONDING, TAG INSTALLATION, TOUCH-UP PAINT, GERNAL HOUSE KEEPING @ SILICON SEALEANT TO BE APPLIED ON GLAND BOX'; window.scrollTo({top:0,behavior:'smooth'}); }
+function toggleHistory(){const b=document.getElementById('historyBox');b.scrollIntoView({behavior:'smooth'});renderHistory()}
+function renderHistory(){
+  const all=getAll(); document.getElementById('counter').textContent='Saved: '+all.length+' / 30';
+  const list=document.getElementById('historyList');
+  if(!all.length){list.innerHTML='<p style="color:#666;font-size:12px">No form saved yet.</p>';return}
+  list.innerHTML=all.map((f,i)=>`<div class="hrow"><span><b>${i+1}.</b> ${f.savedAt} - ${f.area||'ELECTRICAL'} - ${f.date||''} - Locked</span><span><button onclick="viewForm(${i})">View</button> <button onclick="printForm(${i})">Print</button> <button class="del" onclick="delForm(${i})">Delete</button></span></div>`).join('');
+}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function viewForm(i){
+  const f=getAll()[i]; if(!f) return;
+  document.getElementById('viewTitle').textContent='Form '+(i+1)+' - '+f.savedAt+' - LOCKED';
+  const rows=f.rows.map((r,j)=>`<tr><td class="center">${j+1}</td><td>${esc(r.name)}</td><td>${esc(r.trade)}</td><td>${esc(r.id)}</td><td>${esc(r.reg)}</td><td>${esc(r.ot)}</td><td>${r.sig?`<img class="sigImg" src="${r.sig}">`:'-'}</td><td>${esc(r.rem)}</td></tr>`).join('');
+  document.getElementById('viewContent').innerHTML=`<div class="page" style="width:100%;min-height:auto"><div class="header"><div class="logo">${esc(f.logo)}<span><br>ReachOut</span></div><div class="right"><b>Attachment-27 (1/2)</b><br>${esc(f.sup)}</div></div>
+  <table><tr><td><b>Project:</b> ${esc(f.proj)}</td><td><b>DATE:</b> ${esc(f.date)}</td></tr><tr><td><b>Subcontract NO:</b> ${esc(f.subno)}</td><td><b>AREA:</b> ${esc(f.area)}</td></tr><tr><td colspan="2"><b>Subcontractor:</b> ${esc(f.subname)}</td></tr><tr><td colspan="2"><b>DESCRIPTION:</b> ${esc(f.desc)}</td></tr><tr><td colspan="2"><b>INSTRUCTION:</b> ${esc(f.instr)}</td></tr></table>
+  <div class="center" style="margin-top:8px">DAY WORK SHEET (CONSTRUCTION) - A LABOR</div>
+  <table><tr><th>No.</th><th>Name</th><th>Trade</th><th>ID</th><th>regular</th><th>OT</th><th>Signature</th><th>Remarks</th></tr>${rows}</table>
+  <table><tr><td style="text-align:right"><b>TOTAL</b></td><td>${esc(f.totR)}</td><td>${esc(f.totOT)}</td><td></td></tr></table>
+  <div class="note"><b>B - Site Concern:</b> ${esc(f.note)}</div>
+  <div class="approval"><div>Submitted: ${esc(f.subby)}<br>Date: ${esc(f.d1)}</div><div>Approved: ${esc(f.ap1)}<br>Date: ${esc(f.d2)}<br>For Tekfen</div><div>Approved: ${esc(f.ap2)}<br>Date: ${esc(f.d3)}<br>For Contractor</div></div></div>`;
+  document.getElementById('viewModal').classList.add('open');
+}
+function closeView(){document.getElementById('viewModal').classList.remove('open')}
+function delForm(i){if(!confirm('Delete this form?'))return;const a=getAll();a.splice(i,1);setAll(a)}
+function printForm(i){viewForm(i);setTimeout(()=>window.print(),300)}
+let currentBtn=null;
+function openSig(btn){currentBtn=btn;document.getElementById('sigModal').classList.add('open');clearCanvas()}
+function closeSig(){document.getElementById('sigModal').classList.remove('open')}
+function confirmSig(){
+  if(currentBtn){
+    const img=document.createElement('img'); img.className='sigImg'; img.src=cv.toDataURL('image/png');
+    const cell=currentBtn.closest('td'); cell.innerHTML=''; cell.appendChild(img);
+    const b=document.createElement('button'); b.className='signBtn'; b.textContent='Re-Sign'; b.onclick=()=>openSig(b); cell.appendChild(b);
+  } closeSig();
+}
+const cv=document.getElementById('sigCanvas'),ctx=cv.getContext('2d');let drawing=false;
+function pos(e){const r=cv.getBoundingClientRect();const p=e.touches?e.touches[0]:e;return{x:(p.clientX-r.left)*cv.width/r.width,y:(p.clientY-r.top)*cv.height/r.height}}
+function clearCanvas(){ctx.clearRect(0,0,cv.width,cv.height);ctx.strokeStyle='#000';ctx.lineWidth=2;ctx.lineCap='round'}
+clearCanvas();
+cv.addEventListener('mousedown',e=>{drawing=true;ctx.beginPath();const p=pos(e);ctx.moveTo(p.x,p.y)});
+cv.addEventListener('mousemove',e=>{if(!drawing)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke()});
+window.addEventListener('mouseup',()=>drawing=false);
+cv.addEventListener('touchstart',e=>{e.preventDefault();drawing=true;ctx.beginPath();const p=pos(e);ctx.moveTo(p.x,p.y)},{passive:false});
+cv.addEventListener('touchmove',e=>{e.preventDefault();if(!drawing)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke()},{passive:false});
+cv.addEventListener('touchend',()=>drawing=false);
+renderHistory();
+</script>
+<script>
+/* Auto Fit A4 to Mobile Screen & Zoom Controls */
+var _zoomScale=1;
+function applyZoom(s){
+  var page=document.getElementById('page');
+  var wrap=document.getElementById('zoomWrap');
+  _zoomScale=Math.min(3, Math.max(0.35, s));
+  page.style.transform='scale('+_zoomScale+')';
+  wrap.style.height=(page.offsetHeight*_zoomScale)+'px';
+}
+function fitToScreen(){
+  var page=document.getElementById('page');
+  var wrap=document.getElementById('zoomWrap');
+  var availW=wrap.clientWidth || (window.innerWidth-20);
+  var pageW=page.offsetWidth;
+  if(availW < pageW){
+    applyZoom(availW / pageW);
+  } else {
+    _zoomScale=1;
+    page.style.transform='';
+    wrap.style.height='';
+  }
+}
+window.addEventListener('load', fitToScreen);
+window.addEventListener('resize', fitToScreen);
 
-let arabic = false;
-document.querySelectorAll("[data-ar]").forEach(el => el.dataset.en = el.textContent);
-$("lang").onclick = () => {
-  arabic = !arabic;
-  document.documentElement.dir = arabic ? "rtl" : "ltr";
-  document.querySelectorAll("[data-ar]").forEach(el => el.textContent = arabic ? el.dataset.ar : el.dataset.en);
-  $("lang").textContent = arabic ? "English" : "العربية";
+(function(){
+  var wrap=document.getElementById('zoomWrap');
+  var startScale=1, startDist=0;
+  function dist(t){ return Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY); }
+  wrap.addEventListener('touchstart',function(e){
+    if(e.touches.length===2){ startDist=dist(e.touches); startScale=_zoomScale; }
+  },{passive:true});
+  wrap.addEventListener('touchmove',function(e){
+    if(e.touches.length===2){
+      e.preventDefault();
+      var d=dist(e.touches);
+      applyZoom(startScale * (d/startDist));
+    }
+  },{passive:false});
+  var lastTap=0;
+  wrap.addEventListener('touchend',function(e){
+    var now=Date.now();
+    if(now-lastTap<300 && e.touches.length===0){
+      if(_zoomScale > 1.05) fitToScreen();
+      else applyZoom(1.5);
+    }
+    lastTap=now;
+  });
+})();
+</script>
+<div class="zoomBtns">
+  <button onclick="zoomInOut(0.15)" title="Zoom In">+</button>
+  <button onclick="fitToScreen()" title="Fit A4" style="font-size:13px">A4</button>
+  <button onclick="zoomInOut(-0.15)" title="Zoom Out">-</button>
+</div>
+<script>
+function zoomInOut(d){ applyZoom(_zoomScale + d); }
+</script>
+<script>
+(function(){
+  var wrap=document.getElementById('zoomWrap');
+  var isDown=false, sx=0, sy=0, sl=0, st=0;
+  wrap.addEventListener('touchstart',function(e){
+    if(e.touches.length===1){
+      isDown=true; sx=e.touches[0].clientX; sy=e.touches[0].clientY; sl=wrap.scrollLeft; st=wrap.scrollTop;
+    }
+  },{passive:true});
+  wrap.addEventListener('touchmove',function(e){
+    if(isDown && e.touches.length===1){
+      wrap.scrollLeft = sl - (e.touches[0].clientX - sx);
+      wrap.scrollTop = st - (e.touches[0].clientY - sy);
+    }
+  },{passive:true});
+  wrap.addEventListener('touchend',function(){ isDown=false; });
+  wrap.addEventListener('mousedown',function(e){
+    isDown=true; sx=e.clientX; sy=e.clientY; sl=wrap.scrollLeft; st=wrap.scrollTop;
+  });
+  window.addEventListener('mousemove',function(e){
+    if(!isDown) return;
+    wrap.scrollLeft = sl - (e.clientX - sx);
+    wrap.scrollTop = st - (e.clientY - sy);
+  });
+  window.addEventListener('mouseup',function(){ isDown=false; });
+})();
+</script>
+<script>
+/* Share & Export Functions */
+function openShareMenu(){ document.getElementById('shareModal').classList.add('open'); }
+function closeShareMenu(){ document.getElementById('shareModal').classList.remove('open'); }
+
+function buildShareText(){
+  var d=getData();
+  var lines=[];
+  lines.push('DAY WORK SHEET - '+(d.area||'ELECTRICAL'));
+  lines.push('Project: '+(d.proj||''));
+  lines.push('Date: '+(d.date||'')+' | Subcontract: '+(d.subno||''));
+  lines.push('Subcontractor: '+(d.subname||''));
+  d.rows.forEach(function(r,i){ if(r.name) lines.push((i+1)+'. '+r.name+' - '+r.trade+' - ID:'+r.id); });
+  return lines.join('\n');
+}
+function shareWhatsApp(){
+  window.open('https://wa.me/?text='+encodeURIComponent(buildShareText()),'_blank');
+}
+function shareEmail(){
+  var d=getData();
+  var subj='Day Work Sheet - '+(d.date||'');
+  window.location.href='mailto:?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(buildShareText());
+}
+function shareFacebook(){
+  window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(window.location.href)+'&quote='+encodeURIComponent(buildShareText()),'_blank');
+}
+function shareMessenger(){
+  window.open('fb-messenger://share/?link='+encodeURIComponent(window.location.href),'_blank');
+}
+function exportPDF(){
+  window.print();
+}
+function downloadWord(){
+  var content=document.getElementById('page').outerHTML;
+  var html='<html><head><meta charset="utf-8"><style>table{width:100%;border-collapse:collapse}td,th{border:1px solid #000;padding:4px;font-size:11px}</style></head><body>'+content+'</body></html>';
+  var blob=new Blob(['\ufeff', html],{type:'application/msword'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a'); a.href=url; a.download='DayWorkSheet.doc'; a.click();
+  URL.revokeObjectURL(url);
+}
+function downloadHTML(){
+  var blob=new Blob([document.documentElement.outerHTML],{type:'text/html'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a'); a.href=url; a.download='DayWorkSheet.html'; a.click();
+  URL.revokeObjectURL(url);
+}
+function nativeShare(){
+  if(navigator.share){
+    navigator.share({title:'Day Work Sheet',text:buildShareText(),url:window.location.href}).catch(function(){});
+  } else {
+    alert(' WhatsApp, Email and Download');
+  }
+}
+</script>
+</body></html>
+      </section>
+
+      <!-- APP 2 CONTAINER: আপনার ২ নম্বর কোডিং এখানে বসাবেন -->
+      <section id="appSlot2" class="app-slot hidden-view bg-white p-4 rounded-2xl shadow">
+        <h2 class="text-lg font-bold text-[#072244] mb-2">2. TBT Report</h2>
+        <p class="text-xs text-slate-500">এখানে আপনার <strong>App 2 (TBT Report)</strong>-এর HTML কোড বসান।</p>
+      </section>
+
+      <!-- APP 3 CONTAINER: আপনার ৩ নম্বর কোডিং এখানে বসাবেন -->
+      <section id="appSlot3" class="app-slot hidden-view bg-white p-4 rounded-2xl shadow">
+        <h2 class="text-lg font-bold text-[#072244] mb-2">3. Life Save Roll</h2>
+        <p class="text-xs text-slate-500">এখানে আপনার <strong>App 3 (Life Save Roll)</strong>-এর HTML কোড বসান।</p>
+      </section>
+
+      <!-- APP 4 CONTAINER: Live News Alert (নিচের লাইভ নিউজ বারেও আপডেট হবে) -->
+      <section id="appSlot4" class="app-slot hidden-view bg-white p-4 rounded-2xl shadow space-y-3">
+        <h2 class="text-lg font-bold text-red-600"><i class="fa-solid fa-bullhorn"></i> 4. Live News Alert</h2>
+        <p class="text-xs text-slate-500">এখান থেকে নতুন নিউজ লিখলে নিচের চলমান লাইভ নিউজ বারে সাথে সাথে আপডেট হবে:</p>
+        <input type="text" id="liveNewsInput" placeholder="Enter breaking safety news..." class="w-full px-3 py-2 border rounded-lg text-sm" />
+        <button onclick="updateLiveNews()" class="w-full bg-red-600 text-white font-bold py-2 rounded-lg text-sm">Publish to Live Ticker</button>
+      </section>
+
+      <!-- APP 5 CONTAINER: আপনার ৫ নম্বর কোডিং এখানে বসাবেন -->
+      <section id="appSlot5" class="app-slot hidden-view bg-white p-4 rounded-2xl shadow">
+        <h2 class="text-lg font-bold text-[#072244] mb-2">5. Light SLD</h2>
+        <p class="text-xs text-slate-500">এখানে আপনার <strong>App 5 (Light SLD)</strong>-এর HTML কোড বসান।</p>
+      </section>
+
+      <!-- APP 6 CONTAINER: আপনার ৬ নম্বর কোডিং এখানে বসাবেন -->
+      <section id="appSlot6" class="app-slot hidden-view bg-white p-4 rounded-2xl shadow">
+        <h2 class="text-lg font-bold text-[#072244] mb-2">6. Motor ID</h2>
+        <p class="text-xs text-slate-500">এখানে আপনার <strong>App 6 (Motor ID)</strong>-এর HTML কোড বসান।</p>
+      </section>
+
+      <!-- APP 7 CONTAINER: আপনার ৭ নম্বর কোডিং এখানে বসাবেন -->
+      <section id="appSlot7" class="app-slot hidden-view bg-white p-4 rounded-2xl shadow">
+        <h2 class="text-lg font-bold text-[#072244] mb-2">7. JSA Article</h2>
+        <p class="text-xs text-slate-500">এখানে আপনার <strong>App 7 (JSA Article)</strong>-এর HTML কোড বসান।</p>
+      </section>
+
+      <!-- APP 8 CONTAINER: আপনার ৮ নম্বর কোডিং এখানে বসাবেন -->
+      <section id="appSlot8" class="app-slot hidden-view bg-white p-4 rounded-2xl shadow">
+        <h2 class="text-lg font-bold text-[#072244] mb-2">8. Help Line</h2>
+        <p class="text-xs text-slate-500">এখানে আপনার <strong>App 8 (Help Line)</strong>-এর HTML কোড বসান।</p>
+      </section>
+    </main>
+
+    <!-- ==================== SETTINGS MODAL (Language & Logout) ==================== -->
+    <div id="settingsModal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden-view">
+      <div class="bg-white rounded-2xl w-80 p-5 shadow-2xl space-y-4">
+        <div class="flex justify-between items-center border-b pb-2">
+          <h3 class="font-bold text-[#072244]" data-i18n="settings">Settings</h3>
+          <button onclick="closeSettings()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+
+        <!-- Language Switch -->
+        <div>
+          <label class="text-xs font-bold text-slate-500 block mb-2" data-i18n="selectLang">Language / اللغة</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="setLanguage('en')" class="py-2 rounded-lg border font-bold text-sm hover:bg-slate-50">English</button>
+            <button onclick="setLanguage('ar')" class="py-2 rounded-lg border font-bold text-sm hover:bg-slate-50">العربية</button>
+          </div>
+        </div>
+
+        <!-- Logout -->
+        <button onclick="handleLogout()" class="w-full py-2.5 bg-red-600 text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2">
+          <i class="fa-solid fa-right-from-bracket"></i> <span data-i18n="logout">Logout</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== BOTTOM LIVE NEWS TICKER ==================== -->
+    <footer class="fixed bottom-0 w-full max-w-[440px] qe-dark-blue text-white px-3 py-2 flex items-center gap-2 z-40">
+      <span class="bg-[#009c8a] text-white text-[10px] font-extrabold px-2 py-0.5 rounded uppercase shrink-0">LATEST</span>
+      <div class="ticker-wrap text-xs text-slate-200">
+        <div class="ticker-move" id="liveTickerText">
+          NFE Onshore milestone reached • Weather advisory: clear skies in Ras Laffan • Safety briefing at 07:00 AM • Wear full PPE at all times inside site •
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==================== FIREBASE SDK & APP SCRIPT ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    // Your Firebase Config
+const firebaseConfig = {
+  apiKey: "AIzaSyCs3ya46OYMsum9xQ_81_JjczcS9I49X4c",
+  authDomain: "qatar-lng-live.firebaseapp.com",
+  databaseURL: "https://qatar-lng-live-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "qatar-lng-live",
+  storageBucket: "qatar-lng-live.firebasestorage.app",
+  messagingSenderId: "348730437619",
+  appId: "1:348730437619:web:4b7335af20d45dd57fec86",
+  measurementId: "G-X9TR2WNQEK"
 };
 
-const cached = load("qe_user");
-if (cached) { fill(cached); show("dashboard"); } else show("login");
-</script>
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    // 50 Gas Field Professions / Trades
+    const professions50 = [
+      "Operations & Maintenance","Electrical Engineering","Mechanical Engineering","Instrumentation & Control","Civil Construction",
+      "Piping & Fabrication","Welding & NDT","HVAC Systems","HSE / Safety","Fire & Gas Systems",
+      "Scaffolding","Rigging & Lifting","Heavy Equipment","Marine Operations","Process Engineering",
+      "Chemical Analysis","Quality Assurance (QA/QC)","Commissioning","Pre-Commissioning","Insulation & Cladding",
+      "Painting & Coating","Telecommunications","IT & Networking","SCADA & Automation","Logistics & Warehousing",
+      "Supply Chain","Site Security","Medical & First Aid","Hydrotesting","Shutdown & Turnaround",
+      "Rotating Equipment","Static Equipment","Substation Operations","Power Generation","Water Treatment",
+      "Cryogenic LNG Systems","Tank Farm Operations","Flare System Operations","Utilities & Air","Structural Steel",
+      "Excavation & Earthworks","Interlock & Paving","Plumbing & Drainage","Survey & Geomatics","Document Control",
+      "Planning & Scheduling","Material Inspection","Cathodic Protection","Energy Management","General Administration"
+    ];
+
+    // 50 Gas Field Designations
+    const designations50 = [
+      "Onshore Operations Technician","Senior Electrical Technician","Instrument Technician","Mechanical Fitter","Pipeline Welder",
+      "HSE Officer","Permit to Work (PTW) Coordinator","Control Room Operator","Field Operator","Site Supervisor",
+      "Electrical Engineer","Mechanical Engineer","Process Engineer","Instrumentation Engineer","Civil Engineer",
+      "QA/QC Inspector","Welding Inspector","NDT Technician","Scaffolder","Rigger Level 1",
+      "Rigger Level 2","Crane Operator","Forklift Operator","Heavy Driver","Fire Watcher",
+      "Hole Watcher","First Aider","HVAC Technician","Cable Jointer","Substation Operator",
+      "Compressor Technician","Turbine Specialist","Valve Technician","Pipe Fitter","Fabricator",
+      "Insulator","Industrial Painter","Blaster","Storekeeper","Material Controller",
+      "Document Controller","Safety Manager","Construction Manager","Commissioning Lead","Area Authority",
+      "Security Guard","Surveyor","Helper / General Worker","Electrician","Maintenance Foreman"
+    ];
+
+    // Populate Dropdowns
+    const profSel = document.getElementById('regProfession');
+    const desSel = document.getElementById('regDesignation');
+    professions50.forEach(p => profSel.innerHTML += `<option value="${p}">${p}</option>`);
+    designations50.forEach(d => desSel.innerHTML += `<option value="${d}">${d}</option>`);
+
+    // Listen to Live News from Firebase
+    onValue(ref(db, 'liveNews/latest'), (snapshot) => {
+      if (snapshot.exists()) {
+        document.getElementById('liveTickerText').textContent = snapshot.val() + " • ";
+      }
+    });
+
+    // Global Functions for UI
+    window.switchAuthTab = (tab) => {
+      const loginF = document.getElementById('loginForm');
+      const regF = document.getElementById('registerForm');
+      const tLogin = document.getElementById('tabLogin');
+      const tReg = document.getElementById('tabRegister');
+      if (tab === 'login') {
+        loginF.classList.remove('hidden-view'); regF.classList.add('hidden-view');
+        tLogin.className = "flex-1 py-2 font-semibold text-sm border-b-2 border-[#009c8a] text-[#009c8a]";
+        tReg.className = "flex-1 py-2 font-semibold text-sm text-slate-400";
+      } else {
+        regF.classList.remove('hidden-view'); loginF.classList.add('hidden-view');
+        tReg.className = "flex-1 py-2 font-semibold text-sm border-b-2 border-[#009c8a] text-[#009c8a]";
+        tLogin.className = "flex-1 py-2 font-semibold text-sm text-slate-400";
+      }
+    };
+
+    window.handleLogin = async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('authError');
+      errBox.classList.add('hidden-view');
+      try {
+        await signInWithEmailAndPassword(auth, loginEmail.value.trim(), loginPassword.value);
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden-view');
+      }
+    };
+
+    window.handleRegister = async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('authError');
+      errBox.classList.add('hidden-view');
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, regEmail.value.trim(), regPassword.value);
+        const profile = {
+          name: regName.value.trim(),
+          companyId: regCompId.value.trim(),
+          profession: regProfession.value,
+          designation: regDesignation.value,
+          blood: regBlood.value,
+          expiry: regExpiry.value,
+          emergency: regEmergency.value.trim() || "+974 5500 0000",
+          joinDate: new Date().toLocaleDateString('en-GB')
+        };
+        await set(ref(db, 'employees/' + cred.user.uid), profile);
+        applyProfile(profile);
+      } catch (err) {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden-view');
+      }
+    };
+
+    window.handleLogout = async () => {
+      closeSettings();
+      await signOut(auth);
+    };
+
+    window.updateLiveNews = async () => {
+      const text = document.getElementById('liveNewsInput').value.trim();
+      if (!text) return;
+      await set(ref(db, 'liveNews/latest'), text);
+      document.getElementById('liveNewsInput').value = "";
+      alert("Live News Updated!");
+    };
+
+    function applyProfile(p) {
+      document.getElementById('dashName').textContent = p.name;
+      document.getElementById('dashId').textContent = p.companyId;
+      document.getElementById('dashDept').textContent = p.profession;
+      document.getElementById('cardName').textContent = p.name;
+      document.getElementById('cardId').textContent = p.companyId;
+      document.getElementById('cardDesignation').textContent = p.designation;
+      document.getElementById('cardProfession').textContent = p.profession;
+      document.getElementById('cardBlood').textContent = p.blood;
+      document.getElementById('cardExpiry').textContent = p.expiry;
+      document.getElementById('cardJoin').textContent = p.joinDate || "12/05/2024";
+      document.getElementById('cardEmergency').textContent = p.emergency;
+      document.getElementById('cardQR').src = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(p.companyId + ' | ' + p.name)}`;
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        document.getElementById('authView').classList.add('hidden-view');
+        document.getElementById('appHeader').classList.remove('hidden-view');
+        openView('dashboardView');
+        const snap = await get(ref(db, 'employees/' + user.uid));
+        if (snap.exists()) {
+          applyProfile(snap.val());
+        } else {
+          document.getElementById('dashName').textContent = user.email.split('@')[0];
+        }
+      } else {
+        document.getElementById('authView').classList.remove('hidden-view');
+        document.getElementById('appHeader').classList.add('hidden-view');
+        document.getElementById('dashboardView').classList.add('hidden-view');
+        document.getElementById('idCardView').classList.add('hidden-view');
+        document.getElementById('subAppView').classList.add('hidden-view');
+      }
+    });
+
+    // Navigation Helpers
+    window.openView = (viewId) => {
+      ['dashboardView', 'idCardView', 'subAppView'].forEach(id => {
+        document.getElementById(id).classList.add('hidden-view');
+      });
+      document.getElementById(viewId).classList.remove('hidden-view');
+    };
+
+    window.openApp = (num) => {
+      openView('subAppView');
+      document.querySelectorAll('.app-slot').forEach(el => el.classList.add('hidden-view'));
+      document.getElementById('appSlot' + num).classList.remove('hidden-view');
+    };
+
+    window.openSettings = () => document.getElementById('settingsModal').classList.remove('hidden-view');
+    window.closeSettings = () => document.getElementById('settingsModal').classList.add('hidden-view');
+
+    // Language Switch (English / Arabic)
+    const i18n = {
+      en: {
+        app1: "Daily Attended", app2: "TBT Report", app3: "Life Save Roll", app4: "Live News Alert",
+        app5: "Light SLD", app6: "Motor ID", app7: "JSA Article", app8: "Help Line",
+        back: "Back to Dashboard", settings: "Settings", selectLang: "Language / اللغة", logout: "Logout"
+      },
+      ar: {
+        app1: "الحضور اليومي", app2: "تقرير TBT", app3: "قواعد إنقاذ الحياة", app4: "تنبيه الأخبار الحية",
+        app5: "مخطط الإضاءة SLD", app6: "معرف المحرك", app7: "مقال JSA", app8: "خط المساعدة",
+        back: "العودة للرئيسية", settings: "الإعدادات", selectLang: "اللغة / Language", logout: "تسجيل الخروج"
+      }
+    };
+
+    window.setLanguage = (lang) => {
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      closeSettings();
+    };
+    
+  </script>
 </body>
 </html>
