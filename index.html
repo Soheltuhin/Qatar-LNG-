@@ -2,94 +2,104 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QatarEnergy – North Field East Project Onshore</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>North Field East Project Onshore</title>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial,sans-serif}
 body{background:#cfd8e3;color:#0f172a}
-.app{max-width:480px;margin:auto;min-height:100vh;background:#e5ebf1}
-.screen{display:none;min-height:100vh;flex-direction:column;padding-bottom:60px}
-.screen.active{display:flex}
-.navy{background:#07264d;color:#fff}
-#welcome{justify-content:flex-end;text-align:center;padding:30px 20px;gap:12px;background:linear-gradient(rgba(3,15,36,.2),rgba(3,15,36,.95)),url("1000190818.webp") center/cover,#07264d}
-header{background:#07264d;color:#fff;padding:18px}
-header p{font-size:13px;color:#cbd5e1}
-button{border:0;border-radius:12px;padding:13px;font-size:15px;font-weight:700;cursor:pointer}
-.main-btn{background:#0d8270;color:#fff;width:100%}
-.card{background:#fff;color:#0f172a;border-radius:18px;padding:16px;margin:14px;line-height:1.9}
-label{display:block;font-size:12px;font-weight:700;margin-top:8px}
-input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 14px}
-.grid a{background:#fff;border-radius:18px;padding:22px 8px;text-align:center;text-decoration:none;color:#0b223d;font-weight:800;box-shadow:0 6px 16px rgba(7,38,77,.1)}
-.grid a span{display:block;font-size:40px;margin-bottom:8px}
-.ticker{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#061f3f;color:#fff;padding:12px;overflow:hidden;white-space:nowrap}
-.ticker div{display:inline-block;animation:move 20s linear infinite}
+.app{max-width:480px;margin:auto;min-height:100vh;background:#e8eef4}
+.screen{display:none;padding-bottom:70px}
+.screen.on{display:block}
+header{background:#07264d;color:#fff;padding:20px 18px 52px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:25px}header p{font-size:13px;color:#cbd5e1}
+header button{background:#ffffff22;color:#fff;border:0;border-radius:10px;padding:9px 12px;font-weight:700}
+.card{background:#fff;border-radius:22px;margin:-34px 16px 16px;padding:16px;box-shadow:0 8px 20px #07264d1f}
+.profile{display:flex;gap:14px;align-items:center;width:calc(100% - 32px);border:0;text-align:start;color:inherit}
+.avatar{width:64px;height:64px;border-radius:50%;background:#07264d;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800;flex:none}
+.profile b{display:block;font-size:19px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 16px}
+.tile{background:#fff;border:0;border-radius:22px;padding:20px 8px;min-height:138px;text-align:center;text-decoration:none;color:#0b223d;font-size:16px;font-weight:800;box-shadow:0 6px 16px #07264d14;cursor:pointer}
+.tile i{display:block;font-style:normal;font-size:46px;margin-bottom:10px}
+label{display:block;font-size:12px;font-weight:700;margin-top:10px}
+input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}
+.main{width:100%;background:#0d8270;color:#fff;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:800;margin-top:14px;cursor:pointer}
+.red{background:#b91c1c}
+#details div{padding:8px 0;border-bottom:1px solid #e2e8f0}
+.note,#error{font-size:13px;margin-top:10px;color:#64748b}#error{color:#b91c1c}
+.ticker{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#061f3f;color:#fff;padding:13px;overflow:hidden;white-space:nowrap;border-top:2px solid #17b897}
+.ticker span{display:inline-block;animation:move 20s linear infinite}
 @keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.ticker span{animation:none}}
 </style>
 </head>
 <body>
 <div class="app">
 
-<section id="welcome" class="screen navy">
-  <h1>Qatar LNG</h1>
-  <p>North Field East Project Onshore</p>
-  <button class="main-btn" onclick="show('login')">LOGIN</button>
-</section>
-
 <section id="login" class="screen">
-  <header><h2>Leader Login</h2><p>Enter your ID number to auto-fill details</p></header>
+  <header><div><h1>Leader Login</h1><p>North Field East Project Onshore</p></div></header>
   <form id="form" class="card">
-    <label>ID Number</label><input id="staffId" required oninput="autoFill()">
-    <label>Full Name</label><input id="name" required>
-    <label>Company Name</label><input id="company" value="QatarEnergy" required>
-    <label>Phone No.</label><input id="phone" type="tel" required>
-    <label>Blood Group</label>
+    <label for="staffId">ID Number</label><input id="staffId" required>
+    <label for="name">Full Name</label><input id="name" required>
+    <label for="company">Company</label><input id="company" required>
+    <label for="phone">Phone</label><input id="phone" type="tel" required>
+    <label for="bloodGroup">Blood Group</label>
     <select id="bloodGroup"><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select>
-    <label>Designation</label>
-    <select id="designation"><option>Lead Electrical Engineer</option><option>Electrical Supervisor</option><option>HSE Officer</option><option>Project Engineer</option><option>Operations Technician</option></select>
-    <label>Department</label>
-    <select id="department"><option>Onshore Operations</option><option>Electrical &amp; Instrumentation</option><option>Lighting &amp; Small Power</option><option>HSE &amp; Safety</option><option>Project Management</option></select>
-    <label>ID Expiry Date</label><input id="expiryDate" type="date" required>
-    <label>Email Address</label><input id="email" type="email" required>
-    <label>Password</label><input id="password" type="password" minlength="6" required>
-    <p id="error" style="color:#dc2626;font-size:13px"></p>
-    <button class="main-btn">Verify &amp; Save Session</button>
+    <label for="designation">Designation</label><input id="designation" required>
+    <label for="department">Department</label><input id="department" required>
+    <label for="expiryDate">ID Expiry Date</label><input id="expiryDate" type="date" required>
+    <label for="email">Email</label><input id="email" type="email" required>
+    <label for="password">Password</label><input id="password" type="password" minlength="6" required>
+    <p id="error" role="alert"></p>
+    <button class="main" id="submit">Log In</button>
   </form>
 </section>
 
 <section id="dashboard" class="screen">
-  <header><h2>QatarEnergy</h2><p>North Field East Project Onshore</p></header>
-  <div class="card" onclick="show('idcard')"><b id="dashName"></b><br><span id="dashId"></span><br><small>Tap to view Digital ID</small></div>
+  <header><div><h1>QatarEnergy</h1><p>North Field East Project Onshore</p></div><button id="lang">العربية</button></header>
+  <button class="card profile" onclick="show('idcard')">
+    <span class="avatar" id="avatar"></span>
+    <span><b id="dashName"></b><span id="dashId"></span><br><small id="dashDept"></small></span>
+  </button>
   <div class="grid">
-    <a href="attendance.html"><span>🗓️</span>Daily Attendance</a>
-    <a href="tbt.html"><span>📋</span>TBT Report</a>
-    <a href="life-save-rule.html"><span>🛟</span>Life Saving Rules</a>
-    <a href="jsa.html"><span>⚠️</span>JSA Article</a>
-    <a href="sld-power.html"><span>💡</span>Light SLD</a>
-    <a href="motor-id.html"><span>⚙️</span>Motor ID</a>
-    <a href="database.html"><span>🗄️</span>Database</a>
-    <a href="helpline.html"><span>🎧</span>Help Line</a>
-  </div>
-  <div class="ticker"><div>NFE Onshore project • Work safely • Attend the daily safety briefing</div></div>
-</section>
-
-<section id="idcard" class="screen navy">
-  <header><h2>Digital ID Card</h2></header>
-  <div class="card" id="details"></div>
-  <div style="padding:14px">
-    <button class="main-btn" onclick="show('dashboard')">← Back to Dashboard</button><br><br>
-    <button style="width:100%;background:#dc2626;color:#fff" onclick="logout()">Log Out</button>
+    <a class="tile" href="attendance.html"><i>🗓️</i><span data-ar="الحضور اليومي">Daily Attendance</span></a>
+    <a class="tile" href="tbt.html"><i>📋</i><span data-ar="تقرير TBT">TBT Report</span></a>
+    <a class="tile" href="life-save-rule.html"><i>🛟</i><span data-ar="قواعد إنقاذ الحياة">Life Saving Rules</span></a>
+    <button class="tile" onclick="show('news')"><i>📰</i><span data-ar="الأخبار">Live News Alert</span></button>
+    <a class="tile" href="sld-power.html"><i>💡</i><span data-ar="مخطط الإنارة">Light SLD</span></a>
+    <a class="tile" href="motor-id.html"><i>⚙️</i><span data-ar="معرف المحرك">Motor ID</span></a>
+    <a class="tile" href="jsa.html"><i>⚠️</i><span data-ar="تحليل السلامة JSA">JSA Article</span></a>
+    <a class="tile" href="helpline.html"><i>🎧</i><span data-ar="خط المساعدة">Help Line</span></a>
   </div>
 </section>
 
+<section id="news" class="screen">
+  <header><h1>Live News</h1><button onclick="show('dashboard')">← Back</button></header>
+  <div class="card" id="newsText"></div>
+</section>
+
+<section id="idcard" class="screen">
+  <header><h1>Digital ID Card</h1><button onclick="show('dashboard')">← Back</button></header>
+  <div class="card">
+    <div id="details"></div>
+    <p class="note">App profile only. This is not an official gate pass.</p>
+    <button class="main red" onclick="logout()">Log Out</button>
+  </div>
+</section>
+
+<div class="ticker" id="ticker"><span id="tickerText"></span></div>
 </div>
+
 <script>
 const $ = id => document.getElementById(id);
+// খবর বদলাতে এই লাইনটা এডিট করুন
+const NEWS = "Work safely • Attend the daily safety briefing";
+const ADMIN = "admin@qatar-lng.app";
 const fields = ["staffId","name","company","phone","bloodGroup","designation","department","expiryDate","email"];
 const labels = ["ID Number","Name","Company","Phone","Blood Group","Designation","Department","Expiry Date","Email"];
+$("tickerText").textContent = $("newsText").textContent = NEWS;
 
 let auth = null, db = null;
 try {
@@ -108,19 +118,18 @@ try {
 } catch (e) { console.error(e); }
 
 function show(id) {
-  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id));
+  $("ticker").style.display = id === "login" ? "none" : "block";
   window.scrollTo(0, 0);
 }
-
-// Fill the form from details saved earlier on this device
-function autoFill() {
-  const saved = JSON.parse(localStorage.getItem("qe_worker_dir") || "{}")[$("staffId").value.trim()];
-  if (saved) fields.slice(1).forEach(f => { if (saved[f]) $(f).value = saved[f]; });
+function load(key) {
+  try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; }
 }
-
-function fillProfile(user) {
+function fill(user) {
   $("dashName").textContent = user.name;
   $("dashId").textContent = "ID: " + user.staffId;
+  $("dashDept").textContent = user.department;
+  $("avatar").textContent = (user.name || "").split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
   $("details").textContent = "";
   fields.forEach((f, i) => {
     const row = document.createElement("div");
@@ -132,42 +141,50 @@ function fillProfile(user) {
 $("form").addEventListener("submit", async e => {
   e.preventDefault();
   $("error").textContent = "";
+  $("submit").disabled = true;
   const user = {};
   fields.forEach(f => user[f] = $(f).value.trim());
+  const pass = $("password").value;
   try {
-    if (!auth) throw new Error("No connection to login server");
+    if (!auth) throw { code: "no-connection" };
     let cred;
-    try { cred = await auth.signInWithEmailAndPassword(user.email, $("password").value); }
-    catch { cred = await auth.createUserWithEmailAndPassword(user.email, $("password").value); }
-    try { await db.collection("users").doc(cred.user.uid).set(user, { merge: true }); }
-    catch (err) { console.error(err); }
+    try { cred = await auth.signInWithEmailAndPassword(user.email, pass); }
+    catch (err) {
+      if (user.email.toLowerCase() === ADMIN) throw err;
+      try { cred = await auth.createUserWithEmailAndPassword(user.email, pass); }
+      catch (err2) { throw err2.code === "auth/email-already-in-use" ? err : err2; }
+    }
+    db.collection("users").doc(cred.user.uid).set(user, { merge: true }).catch(console.error);
+    try {
+      localStorage.setItem("qe_user", JSON.stringify(user));
+    } catch (x) {}
+    $("password").value = "";
+    fill(user);
+    show("dashboard");
   } catch (err) {
-    $("error").textContent = "Login failed. Check your email, password and internet.";
-    return;
+    $("error").textContent = "Login failed. Check your email, password and internet. (" + err.code + ")";
   }
-  localStorage.setItem("qe_user", JSON.stringify(user));
-  localStorage.setItem("qe_logged_in", "1");
-  const dir = JSON.parse(localStorage.getItem("qe_worker_dir") || "{}");
-  dir[user.staffId] = user;
-  localStorage.setItem("qe_worker_dir", JSON.stringify(dir));
-  $("password").value = "";
-  fillProfile(user);
-  show("dashboard");
+  $("submit").disabled = false;
 });
 
 function logout() {
   if (auth) auth.signOut();
-  localStorage.removeItem("qe_logged_in");
-  show("welcome");
+  try { localStorage.removeItem("qe_user"); } catch (e) {}
+  $("form").reset();
+  show("login");
 }
 
-const cached = localStorage.getItem("qe_user");
-if (localStorage.getItem("qe_logged_in") === "1" && cached) {
-  fillProfile(JSON.parse(cached));
-  show("dashboard");
-} else {
-  show("welcome");
-}
+let arabic = false;
+document.querySelectorAll("[data-ar]").forEach(el => el.dataset.en = el.textContent);
+$("lang").onclick = () => {
+  arabic = !arabic;
+  document.documentElement.dir = arabic ? "rtl" : "ltr";
+  document.querySelectorAll("[data-ar]").forEach(el => el.textContent = arabic ? el.dataset.ar : el.dataset.en);
+  $("lang").textContent = arabic ? "English" : "العربية";
+};
+
+const cached = load("qe_user");
+if (cached) { fill(cached); show("dashboard"); } else show("login");
 </script>
 </body>
 </html>
